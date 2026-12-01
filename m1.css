@@ -134,7 +134,7 @@
 @media(max-width:1000px){.val-ps{grid-template-columns:1fr}.val-roles-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.val-roles-row{grid-template-columns:1fr 1fr;gap:10px}.val-roles-row>div{padding:12px 14px}.vs-card{padding:16px}.vs-head,.vs-row{grid-template-columns:58px 64px minmax(0,1fr) 28px;gap:4px 10px}.vs-head>span:first-child{display:none}.vs-row .n{grid-column:1/-1}.vs-head>span:nth-child(2),.vs-row .v{text-align:left}.val-six{grid-template-columns:1fr}}
 
-/* Game label next to the logo (1 Dec 2026). Valorant accent: teal #2BD9C5 (Can, 1 Dec), only on the game tag and the hero highlight; lime stays the brand colour */
-.brand-row{display:flex;align-items:center;gap:14px;flex-shrink:0}.game-tag{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:7px 11px;white-space:nowrap}
+/* Game label next to the logo (1 Dec 2026). Brand kit pages 09 and 10: LoL tag lime, Valorant tag and accent teal #2DD4BF (Can, 1 Dec), only on the game tag and the hero highlight; lime stays the brand colour */
+.brand-row{display:flex;align-items:center;gap:14px;flex-shrink:0}.game-tag{font-weight:600;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
 @media(max-width:600px){.brand-row{gap:10px}.game-tag{font-size:10px;padding:6px 9px;letter-spacing:.1em}}
-.game-tag.game-val{color:#2BD9C5;border-color:rgba(43,217,197,.5)}.intro h1 em.val-accent{color:#2BD9C5}
+.game-tag.game-lol{color:#C6F135;border-color:#C6F135}.game-tag.game-val{color:#2DD4BF;border-color:#2DD4BF}.intro h1 em.val-accent{color:#2DD4BF}
