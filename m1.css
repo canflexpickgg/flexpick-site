@@ -138,3 +138,4 @@
 .brand-row{display:flex;align-items:center;gap:14px;flex-shrink:0}.game-tag{font-weight:600;font-size:11px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1.5px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap}
 @media(max-width:600px){.brand-row{gap:10px}.game-tag{font-size:10px;padding:6px 9px;letter-spacing:.1em}}
 .game-tag.game-lol{color:#C6F135;border-color:#C6F135}.game-tag.game-val{color:#2DD4BF;border-color:#2DD4BF}.intro h1 em.val-accent{color:#2DD4BF}
+.video-second{margin-top:56px}.video-second .section-head{margin-bottom:28px}
