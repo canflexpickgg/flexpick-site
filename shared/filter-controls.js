@@ -22,7 +22,7 @@
   function closeOthers(except){for(const {menu}of controls.values())if(menu!==except)menu.open=false;}
   function refresh(select,control){
     const selected=Array.from(select.selectedOptions).map(o=>o.textContent);
-    control.summary.textContent=selected.length>1?`${selected.length} selected`:selected[0]||'No options';
+    control.summary.textContent=selected.length>1?`${selected.length} selected`:selected[0]||select.getAttribute('data-placeholder')||'No options';
     control.summary.setAttribute('aria-label',labelFor(select)+': '+control.summary.textContent);
     control.summary.setAttribute('aria-disabled',String(select.disabled));
     control.summary.tabIndex=select.disabled?-1:0;control.menu.hidden=select.hidden;
@@ -39,6 +39,22 @@
       row.append(input,text);group.append(row);
     }
     control.pop.replaceChildren(group);
+    // 28 Nov 2026 (consultant feedback): long pickers get a "Type to find" line (type T, get TCL). Options starting with the typed text win; if none, any word starting with it; if none, anything containing it.
+    const rows=Array.from(group.querySelectorAll('label'));
+    if(rows.length>=10){
+      const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      const find=document.createElement('input'),none=document.createElement('div');find.type='search';find.className='pick-find';find.placeholder='Type to find';find.autocomplete='off';find.spellcheck=false;find.setAttribute('aria-label','Type to find in this list');
+      none.className='pick-none';none.hidden=true;none.textContent='Nothing matches.';
+      find.addEventListener('input',()=>{const q=fold(find.value.trim());
+        const lead=q?rows.filter(r=>fold(r.textContent).trim().startsWith(q)):rows,starts=lead.length?lead:rows.filter(r=>fold(r.textContent).split(/[^a-z0-9]+/).some(w=>w.startsWith(q))),show=new Set(starts.length?starts:rows.filter(r=>fold(r.textContent).includes(q)));
+        rows.forEach(r=>{r.hidden=!show.has(r);});none.hidden=show.size>0;
+        group.querySelectorAll('.fp-filter-group').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName==='LABEL'){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});});
+      find.addEventListener('change',e=>e.stopPropagation());
+      find.addEventListener('keydown',e=>{const first=rows.find(r=>!r.hidden),i=first&&first.querySelector('input');
+        if(e.key==='Enter'){e.preventDefault();if(i&&!i.disabled)i.click();}else if(e.key==='ArrowDown'){e.preventDefault();if(i)i.focus({preventScroll:true});}});
+      group.addEventListener('keydown',e=>{const t=e.target;if(!t.matches||!t.matches('input[type=radio],input[type=checkbox]')||e.key.length!==1||!/[^\s]/.test(e.key)||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();find.value+=e.key;find.focus({preventScroll:true});find.dispatchEvent(new Event('input'));});
+      control.pop.prepend(find,none);control.find=find;
+    }else control.find=null;
   }
   function mount(root=document){
     for(const [select,c]of controls)if(!attached(select,c))dispose(select,c);
@@ -65,8 +81,9 @@
         if(controls.get(select)!==control)return;
         refresh(select,control);
       });
-      on(summary,'click',event=>{if(select.disabled){event.preventDefault();return;}closeOthers(menu);if(!menu.open)populate(select,control);});
+      on(summary,'click',event=>{if(select.disabled){event.preventDefault();return;}closeOthers(menu);control.byMouse=event.detail>0;if(!menu.open)populate(select,control);});
       on(summary,'keydown',event=>{if(select.disabled&&(event.key==='Enter'||event.key===' '))event.preventDefault();});
+      on(summary,'keydown',event=>{if(select.disabled||menu.open||event.key.length!==1||!/[^\s]/.test(event.key)||event.ctrlKey||event.metaKey||event.altKey||optionRows(select).length<10)return;event.preventDefault();control.typed=event.key;closeOthers(menu);populate(select,control);menu.open=true;});
       on(menu,'toggle',()=>{if(menu.open){
         pop.style.left='0';pop.style.right='auto';pop.style.top='calc(100% + 6px)';pop.style.bottom='auto';pop.style.maxHeight='300px';
         if(pop.getBoundingClientRect().right>innerWidth-16){pop.style.left='auto';pop.style.right='0';}
@@ -74,6 +91,7 @@
         const flip=below<Math.min(pop.scrollHeight,200)&&above>below;
         if(flip){pop.style.top='auto';pop.style.bottom='calc(100% + 6px)';}
         pop.style.maxHeight=Math.max(100,Math.min(300,(flip?above:below)-24))+'px';
+        const find=control.find,mouse=control.byMouse;control.byMouse=false;if(find&&find.isConnected&&(control.typed||(mouse&&matchMedia('(hover:hover) and (pointer:fine)').matches))){if(control.typed){find.value=control.typed;control.typed='';find.dispatchEvent(new Event('input'));}find.focus({preventScroll:true});}
       }});
       on(menu,'keydown',event=>{if(event.key==='Escape'){menu.open=false;summary.focus();}});
       on(select,'change',()=>refresh(select,control));refresh(select,control);

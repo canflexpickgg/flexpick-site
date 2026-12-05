@@ -1,0 +1,15 @@
+/* Shared list pieces (app/shared/list-kit.js): photos, Quick lists and Active filter chips. Moved from app/src.html on 4 Dec 2026, unchanged,
+   so the competitive lists and the solo queue lists use one set of rules. Page-specific placement stays on each page. */
+img.ph{border-radius:50%;object-fit:cover;object-position:top;flex:none;background:var(--line,#ddd)}img.ph.lph{margin-right:8px;vertical-align:middle}img.ph.cph{margin-right:16px;border-radius:14px}img.ph.tph{width:26px;height:26px;margin-right:6px;vertical-align:middle}@media print{img.ph{display:none}}
+.list-quick{display:flex;flex-direction:column;gap:8px;margin:10px 0 0}
+.list-quick:not(:has(> div:not([hidden]))){margin:0}
+.list-presets,.list-chips{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.lq-lab{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+.lq-preset,.fchip,.fchip-all{font:600 13px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px;min-height:30px;cursor:pointer;line-height:1.2}
+.lq-preset:hover,.fchip:hover{border-color:var(--dim)}
+.lq-preset[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.fchip{border-color:var(--dim)} .fchip span{color:var(--dim);font-weight:700} .fchip-view{border-style:dashed}
+.fchip-all{background:transparent;color:var(--dim);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.lq-preset:focus-visible,.fchip:focus-visible,.fchip-all:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:700px){.list-quick{gap:6px}}
+@media(pointer:coarse){.lq-preset,.fchip,.fchip-all{min-height:44px}}
