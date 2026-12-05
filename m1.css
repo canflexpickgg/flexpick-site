@@ -139,3 +139,16 @@
 @media(max-width:600px){.brand-row{gap:10px}.game-tag{font-size:10px;padding:6px 9px;letter-spacing:.1em}}
 .game-tag.game-lol{color:#C6F135;border-color:#C6F135}.game-tag.game-val{color:#2DD4BF;border-color:#2DD4BF}.intro h1 em.val-accent{color:#2DD4BF}
 .video-second{margin-top:56px}.video-second .section-head{margin-bottom:28px}
+
+/* Valorant ratings block (5 Dec 2026) */
+.val-rated td.r{font-weight:700;color:var(--ink);font-size:14px}.val-rated td.tr{white-space:nowrap}.val-rated td.tr.up,.vr-trend.up{color:var(--lime)}.val-rated td.tr.down{color:#ff6b6b}
+.val-rate{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:start}
+.vr-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:24px}
+.vr-big{display:flex;align-items:baseline;gap:14px;margin:22px 0 18px}.vr-num{font:700 64px/1 var(--mono);color:#2DD4BF;font-variant-numeric:tabular-nums}.vr-trend{font:600 16px var(--mono)}
+.vr-facts{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}.vr-facts>div{padding:12px 0;border-top:1px solid var(--line)}.vr-facts dt{font-size:12px;color:var(--dim)}.vr-facts dd{margin:4px 0 0;font:600 15px var(--mono);font-variant-numeric:tabular-nums}
+.vr-head,.vr-row{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(60px,1fr) 34px;gap:12px;align-items:center}
+.vr-head{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);padding:14px 0 6px;border-bottom:1px solid var(--line)}.vr-head>span:nth-child(2),.vr-head>span:last-child{text-align:right}
+.vr-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.vr-row .v,.vr-row .p{font:500 13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}.vr-row .p{color:#2DD4BF;font-weight:700}
+.vr-row .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.vr-row .bar b{display:block;height:100%;border-radius:3px;background:#2DD4BF}
+@media(max-width:1000px){.val-rate{grid-template-columns:1fr}}
+@media(max-width:600px){.vr-card{padding:16px}.vr-num{font-size:52px}.vr-head,.vr-row{grid-template-columns:minmax(0,1fr) 58px 34px}.vr-head>span:nth-child(3),.vr-row .bar{display:none}}
