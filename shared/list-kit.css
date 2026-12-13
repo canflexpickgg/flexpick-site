@@ -10,6 +10,6 @@ img.ph{border-radius:50%;object-fit:cover;object-position:top;flex:none;backgrou
 .lq-preset[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
 .fchip{border-color:var(--dim)} .fchip span{color:var(--dim);font-weight:700} .fchip-view{border-style:dashed}
 .fchip-all{background:transparent;color:var(--dim);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
-.lq-preset:focus-visible,.fchip:focus-visible,.fchip-all:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.lq-preset:focus-visible,.fchip:focus-visible,.fchip-all:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 @media(max-width:700px){.list-quick{gap:6px}}
 @media(pointer:coarse){.lq-preset,.fchip,.fchip-all{min-height:44px}}

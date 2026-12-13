@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="/shared/list-kit.css">
+<link rel="stylesheet" href="/shared/fp-settings.css"><script src="/shared/fp-settings.js"></script>
 <style>
 /* Layout: Flexpick brand (near-black, lime, Archivo wide, JetBrains Mono). One working surface: identity strip with the build stamp,
    role tabs, one filter rail, a tiered table, a side sheet per player. A second view carries the method and the evidence. */
@@ -29,7 +30,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
 .wrap{max-width:1320px;margin:0 auto;padding-inline:20px;padding-block:18px 56px;display:flex;flex-direction:column;gap:16px}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;margin:0;font:800 24px/1 var(--display);font-stretch:118%;letter-spacing:-.01em;text-decoration:none!important;color:var(--ink)!important}.brand:hover,.brand:visited{text-decoration:none!important;color:var(--ink)!important}
 .mark{width:28px;height:28px;border-radius:7px;background:var(--lime);display:grid;place-items:center}
@@ -40,7 +41,7 @@ nav button:hover,nav a:is(#navBilling,#navSoloQueue,#navGC):hover,nav a:is(#navB
 nav button[aria-current="page"]{color:var(--ink);border-color:var(--line);background:var(--panel)}
 .stamp{font:12px var(--mono);color:var(--dim);display:flex;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:8px}
 .stamp b{color:var(--ink);font-weight:500} .stamp select{font:500 12px var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 6px} .stamp .bt{color:var(--lime-ink);background:var(--lime);border-radius:4px;padding:0 6px}
-.pastnote{border:1px solid var(--lime);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px} .yes{background:var(--lime);color:var(--lime-ink);font-weight:700;border-radius:4px;padding:0 6px} .no{color:var(--dim)}
+.pastnote{border:1px solid var(--accent-line,var(--lime));border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:14px} .yes{background:var(--lime);color:var(--lime-ink);font-weight:700;border-radius:4px;padding:0 6px} .no{color:var(--dim)}
 .preview{font:12px var(--mono);color:var(--lime-ink);background:var(--lime);padding:2px 8px;border-radius:4px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .tabs button,.seg button{font:700 14px var(--display);font-stretch:112%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer;color:var(--dim);display:flex;gap:8px;align-items:center}
@@ -60,7 +61,7 @@ nav button[aria-current="page"]{color:var(--ink);border-color:var(--line);backgr
 .chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--dim);padding-bottom:7px}
 .lede{margin:0;max-width:78ch;color:var(--dim);font-size:14px}
 .lede b{color:var(--ink);font-weight:600}
-.warn{border:1px solid var(--line);border-left:3px solid var(--lime);background:var(--panel);padding:10px 14px;border-radius:8px;font-size:14px;max-width:90ch}
+.warn{border:1px solid var(--line);border-left:3px solid var(--accent-line,var(--lime));background:var(--panel);padding:10px 14px;border-radius:8px;font-size:14px;max-width:90ch}
 .count{font:12px var(--mono);color:var(--dim)}
 .tablebox{overflow-x:auto;border:1px solid var(--line);background:var(--panel);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -71,7 +72,7 @@ th.n button{text-align:right}
 th[aria-sort] button{color:var(--ink)}
 th[aria-sort="descending"] button::after{content:" ▾";color:var(--accent-text)}
 th[aria-sort="ascending"] button::after{content:" ▴";color:var(--accent-text)}
-th button:focus-visible{outline:2px solid var(--lime);outline-offset:-2px}
+th button:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:-2px}
 td.n{text-align:right;font:13px var(--mono);font-variant-numeric:tabular-nums}
 td.key{font-weight:500;color:var(--accent-text)}
 td.pl{font-weight:700}
@@ -101,15 +102,15 @@ dialog::backdrop{background:rgba(5,6,9,.66)}
 .rowbar{display:grid;grid-template-columns:minmax(0,170px) 1fr 52px;gap:10px;align-items:center;font-size:14px;margin-bottom:6px}
 .track{position:relative;height:10px;background:var(--raise);border-radius:2px}
 .track::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--dim)}
-.track i{position:absolute;top:0;bottom:0;background:var(--lime)}
+.track i{position:absolute;top:0;bottom:0;background:var(--accent-line,var(--lime))}
 .track i.neg-b{background:var(--down)}
 .rowbar .v{font:13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
 .kv{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:5px 10px;font-size:14px;margin:0}
 .kv dt{color:var(--dim)} .kv dd{margin:0;overflow-wrap:anywhere}
 .foot{font:12px var(--mono);color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
-.rep{border-top:2px solid var(--lime);margin-top:14px;padding-top:12px;display:grid;gap:16px} .rep h3.sec{margin:0 0 6px} .rep .seas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:12px var(--mono);color:var(--dim)} .rep .seas button{font:500 12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:3px 9px;background:var(--panel);color:var(--ink);cursor:pointer} .rep .seas button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
+.rep{border-top:2px solid var(--accent-line,var(--lime));margin-top:14px;padding-top:12px;display:grid;gap:16px} .rep h3.sec{margin:0 0 6px} .rep .seas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:12px var(--mono);color:var(--dim)} .rep .seas button{font:500 12px var(--mono);border:1px solid var(--line);border-radius:5px;padding:3px 9px;background:var(--panel);color:var(--ink);cursor:pointer} .rep .seas button[aria-pressed="true"]{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
 .rep .tb{overflow-x:auto} .rep table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums} .rep th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap} .rep td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap} .rep td.n,.rep th.n{text-align:right} .rep tr.focus td{background:var(--raise)}
-.rep .m{display:grid;grid-template-columns:minmax(0,200px) 130px 1fr 36px;gap:8px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid var(--line)} .rep .m .v{font:13px var(--mono);text-align:right} .rep .m .pb{height:6px;background:var(--raise);border-radius:3px;position:relative} .rep .m .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--lime)} .rep .m .pc{font:11px var(--mono);color:var(--dim);text-align:right} .rep .cols{display:grid;grid-template-columns:1fr;gap:18px} dialog.wide{width:min(1000px,calc(100vw - 32px))} .rep .cols>div{min-width:0} .rep .ok{color:var(--pos)} .rep .bad{color:var(--neg)}
+.rep .m{display:grid;grid-template-columns:minmax(0,200px) 130px 1fr 36px;gap:8px;align-items:center;font-size:13px;padding:3px 0;border-bottom:1px solid var(--line)} .rep .m .v{font:13px var(--mono);text-align:right} .rep .m .pb{height:6px;background:var(--raise);border-radius:3px;position:relative} .rep .m .pb i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--accent-line,var(--lime))} .rep .m .pc{font:11px var(--mono);color:var(--dim);text-align:right} .rep .cols{display:grid;grid-template-columns:1fr;gap:18px} dialog.wide{width:min(1000px,calc(100vw - 32px))} .rep .cols>div{min-width:0} .rep .ok{color:var(--pos)} .rep .bad{color:var(--neg)}
 #view button:disabled{opacity:.4;cursor:not-allowed} .rep{grid-template-columns:minmax(0,1fr)} .rep>*{min-width:0}
 @media (max-width:560px){ .rep .m{grid-template-columns:minmax(0,1fr) auto 30px;row-gap:4px} .rep .m .pb{grid-column:1/-1;grid-row:2} .rep .m .v{font-size:12px} dialog.wide{width:calc(100vw - 16px);max-width:none} }
 .note{font-size:12.5px;color:var(--dim);margin:6px 0 0}
@@ -128,7 +129,7 @@ dialog::backdrop{background:rgba(5,6,9,.66)}
 .mbox th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:9px 10px;background:var(--raise)}
 .mbox td.you{font-weight:700}
 .hbar{display:inline-block;height:8px;background:var(--dim);border-radius:2px;vertical-align:middle;margin-right:8px}
-.hbar.me{background:var(--lime)}
+.hbar.me{background:var(--accent-line,var(--lime))}
 /* home view */
 .home{display:flex;flex-direction:column;gap:34px;padding-top:18px}
 .eyebrow{font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-text);margin:0 0 12px}
@@ -142,8 +143,8 @@ dialog::backdrop{background:rgba(5,6,9,.66)}
 .sample h3{font:700 19px var(--display);font-stretch:112%;margin:0}
 .sample .meta{font:12px var(--mono);color:var(--dim)}
 .srow{display:grid;grid-template-columns:28px minmax(0,230px) 1fr 108px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.srow .i{font:12px var(--mono);color:var(--dim)} .srow .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .srow.go{cursor:pointer} .srow.go:hover .nm{color:var(--lime)} .srow.go:focus-visible{outline:2px solid var(--lime);outline-offset:2px} .srow .nm small{display:block;font:12px var(--mono);color:var(--dim);font-weight:400}
-.srow .tr{height:5px;border-radius:3px;background:var(--raise);position:relative} .srow .tr i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--lime)}
+.srow .i{font:12px var(--mono);color:var(--dim)} .srow .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .srow.go{cursor:pointer} .srow.go:hover .nm{color:var(--accent-text,var(--lime))} .srow.go:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px} .srow .nm small{display:block;font:12px var(--mono);color:var(--dim);font-weight:400}
+.srow .tr{height:5px;border-radius:3px;background:var(--raise);position:relative} .srow .tr i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:var(--accent-line,var(--lime))}
 .dots{display:flex;gap:6px;justify-content:center;padding-top:12px;border-top:1px solid var(--line)}
 .dots button{width:22px;height:6px;border-radius:3px;border:0;background:var(--raise);cursor:pointer;padding:0}
 .dots button[aria-pressed="true"]{background:var(--lime)}
@@ -204,7 +205,7 @@ footer{font:12px var(--mono);color:var(--dim);border-top:1px solid var(--line);p
 .tools .sp{flex:1}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .star{all:unset;cursor:pointer;color:var(--dim);font-size:15px;margin-right:6px;padding:0 2px;line-height:1}
-.star.on{color:var(--accent-text)} .star:focus-visible{outline:2px solid var(--lime)}
+.star.on{color:var(--accent-text)} .star:focus-visible{outline:2px solid var(--accent-line,var(--lime))}
 .chg{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 5px;margin-left:8px}
 .chg.new{background:var(--lime);color:var(--lime-ink)} .chg.up{color:var(--up);border:1px solid var(--up)} .chg.down{color:var(--down);border:1px solid var(--down)}
 .cardact{display:flex;flex-wrap:wrap;gap:8px}
@@ -271,11 +272,11 @@ dialog.sl-dialog .dlg-acts{display:flex;justify-content:flex-end;gap:10px}
 .gridx .gridseg{margin:8px 0;flex-wrap:wrap} .gridmap{margin:8px 0 12px;max-width:520px} .gridcv{width:100%;aspect-ratio:1;display:block;border-radius:10px;border:1px solid var(--line)}
 .gridmap figcaption{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.4} .gridmap .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 2px;vertical-align:-1px}
 .gridtbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px} .gridtbl caption{text-align:left;font-weight:600;padding:4px 0;color:var(--ink)} .gridtbl th,.gridtbl td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;font-weight:400} .gridtbl{table-layout:fixed} .gridtbl th[scope=row]{width:50%;white-space:normal;overflow-wrap:anywhere;line-height:1.3} .gridtbl th[scope=col]{white-space:normal} .gridtbl td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gridtbl small{color:var(--dim)} .gridtbl th[scope=row]{width:34%} .gscale{display:inline-block;position:relative;width:clamp(28px,8vw,60px);height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--dim));vertical-align:middle;margin-right:4px} .gscale i{position:absolute;top:-3px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--ink)} @media (max-width:640px){.gridtbl .gl-la{display:none} .gridtbl td:last-child{white-space:normal;overflow:visible;text-overflow:clip;width:30%} .gridtbl td:last-child small{display:block}} .pbar{display:inline-block;width:clamp(28px,8vw,60px);height:6px;background:var(--line);border-radius:3px;vertical-align:middle;margin-right:4px;overflow:hidden} .pbar i{display:block;height:100%;background:var(--lime)}
-.gridstats summary{cursor:pointer;font-weight:600;margin:6px 0} .qa-packs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0} .qa-kind{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto} .gridchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px} .gchip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)} .gchip.good{border-color:var(--lime);color:var(--ink)} .gchip.risk{border-color:#ff5d47;color:var(--ink)}
-.own-team td:first-child{box-shadow:inset 3px 0 0 var(--team-accent,var(--lime))} .fpai-nav{font-weight:800;letter-spacing:.04em} .fpai-head{display:flex;gap:12px;align-items:center;margin-bottom:8px} .fpai-head h3{margin:0;letter-spacing:.06em;font-weight:900} .fpai-sub{margin:2px 0 0;color:var(--dim);font-size:13px} .fpai-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--lime),#7fd8ff);color:var(--lime-ink);font:900 15px/1 inherit;letter-spacing:.04em;flex:none} dialog.qa-dlg{border-color:color-mix(in srgb,var(--lime) 40%,var(--line))} .gc-miss li{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:10px} @media (max-width:640px){.gc-miss li{grid-template-columns:1fr}} .gfight{margin:8px 0 12px} .gfight h4{margin:0 0 6px;font-size:14px} .gfight-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px} .gfight-g>div{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:3px} .gfight-g span{font-size:12px;color:var(--dim)} .gfight-g b{font-size:20px} .gfm{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden} .gfm u{display:block;height:100%;background:var(--lime)} .gfm.st u{background:var(--dim)} .gfight-g small{font-size:11px;color:var(--dim)} .lab-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
+.gridtbl small{color:var(--dim)} .gridtbl th[scope=row]{width:34%} .gscale{display:inline-block;position:relative;width:clamp(28px,8vw,60px);height:6px;border-radius:3px;background:linear-gradient(90deg,var(--line),var(--dim));vertical-align:middle;margin-right:4px} .gscale i{position:absolute;top:-3px;width:4px;height:12px;margin-left:-2px;border-radius:2px;background:var(--ink)} @media (max-width:640px){.gridtbl .gl-la{display:none} .gridtbl td:last-child{white-space:normal;overflow:visible;text-overflow:clip;width:30%} .gridtbl td:last-child small{display:block}} .pbar{display:inline-block;width:clamp(28px,8vw,60px);height:6px;background:var(--line);border-radius:3px;vertical-align:middle;margin-right:4px;overflow:hidden} .pbar i{display:block;height:100%;background:var(--accent-line,var(--lime))}
+.gridstats summary{cursor:pointer;font-weight:600;margin:6px 0} .qa-packs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0} .qa-kind{display:flex;align-items:center;gap:6px;font-size:13px;margin-right:auto} .gridchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px} .gchip{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line)} .gchip.good{border-color:var(--accent-line,var(--lime));color:var(--ink)} .gchip.risk{border-color:#ff5d47;color:var(--ink)}
+.own-team td:first-child{box-shadow:inset 3px 0 0 var(--accent-line,var(--team-accent,var(--lime)))} .fpai-nav{font-weight:800;letter-spacing:.04em} .fpai-head{display:flex;gap:12px;align-items:center;margin-bottom:8px} .fpai-head h3{margin:0;letter-spacing:.06em;font-weight:900} .fpai-sub{margin:2px 0 0;color:var(--dim);font-size:13px} .fpai-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--lime),#7fd8ff);color:var(--lime-ink);font:900 15px/1 inherit;letter-spacing:.04em;flex:none} dialog.qa-dlg{border-color:color-mix(in srgb,var(--lime) 40%,var(--line))} .gc-miss li{display:grid;grid-template-columns:minmax(140px,1fr) 3fr;gap:10px} @media (max-width:640px){.gc-miss li{grid-template-columns:1fr}} .gfight{margin:8px 0 12px} .gfight h4{margin:0 0 6px;font-size:14px} .gfight-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px} .gfight-g>div{border:1px solid var(--line);border-radius:8px;padding:8px;display:grid;gap:3px} .gfight-g span{font-size:12px;color:var(--dim)} .gfight-g b{font-size:20px} .gfm{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden} .gfm u{display:block;height:100%;background:var(--accent-line,var(--lime))} .gfm.st u{background:var(--dim)} .gfight-g small{font-size:11px;color:var(--dim)} .lab-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0}
 dialog.lab-dlg{max-width:640px;width:calc(100% - 32px)} dialog.qa-dlg{max-width:640px;width:calc(100% - 32px)}
-.lab-seg{display:flex;gap:4px} .lab-seg button{flex:1;min-height:36px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer;font:600 14px inherit} .lab-seg button[aria-checked=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)} .lab-h{margin:16px 0 4px;font-size:15px} .lab-h small{color:var(--dim);font-weight:400} .lab-strats{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0} .lab-strats span{color:var(--dim);font-size:13px} .lab-pic{display:flex;gap:8px;align-items:flex-end;height:64px;margin:10px 0 0;border-bottom:1px dashed var(--line)} .lab-pic div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim)} .lab-pic i{display:block;width:70%;background:var(--lime);border-radius:3px 3px 0 0;opacity:.85} .lab-rules{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px} .lab-rules li{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:13px} .lab-rule-form{border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0} .lab-rule-form label{display:block;font-size:13px;margin:4px 0} .lab-rule-form input,.lab-rule-form select,.lab-savebox input{width:100%;box-sizing:border-box;min-height:34px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px} .lab-when{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px} .lab-moves{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px} .lab-moves ul{list-style:none;padding:0;margin:4px 0} .lab-moves li{display:flex;gap:6px;justify-content:space-between} .lab-moves small{color:var(--dim)} .lab-savebox{margin:10px 0} .lab-savebox summary{cursor:pointer;font-weight:600} dialog.lab-dlg{max-height:90vh;overflow:auto}
+.lab-seg{display:flex;gap:4px} .lab-seg button{flex:1;min-height:36px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer;font:600 14px inherit} .lab-seg button[aria-checked=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)} .lab-h{margin:16px 0 4px;font-size:15px} .lab-h small{color:var(--dim);font-weight:400} .lab-strats{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0} .lab-strats span{color:var(--dim);font-size:13px} .lab-pic{display:flex;gap:8px;align-items:flex-end;height:64px;margin:10px 0 0;border-bottom:1px dashed var(--line)} .lab-pic div{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--dim)} .lab-pic i{display:block;width:70%;background:var(--accent-line,var(--lime));border-radius:3px 3px 0 0;opacity:.85} .lab-rules{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px} .lab-rules li{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:13px} .lab-rule-form{border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 0} .lab-rule-form label{display:block;font-size:13px;margin:4px 0} .lab-rule-form input,.lab-rule-form select,.lab-savebox input{width:100%;box-sizing:border-box;min-height:34px;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px} .lab-when{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px} .lab-moves{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px} .lab-moves ul{list-style:none;padding:0;margin:4px 0} .lab-moves li{display:flex;gap:6px;justify-content:space-between} .lab-moves small{color:var(--dim)} .lab-savebox{margin:10px 0} .lab-savebox summary{cursor:pointer;font-weight:600} dialog.lab-dlg{max-height:90vh;overflow:auto}
 .lab-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr minmax(64px,auto);align-items:center;gap:10px;margin:8px 0;font-size:14px}
 .lab-row input{width:100%;accent-color:var(--lime)} .lab-row output{color:var(--dim);font-size:13px;text-align:right}
 .lab-msg{min-height:18px;font-size:13px;color:var(--dim);margin:6px 0 10px!important}
@@ -287,7 +288,7 @@ dialog.sl-dialog input[type="text"]{width:100%;font:14px var(--body);padding:8px
 @media print{.compare-table-wrap{overflow:visible}.compare-table-wrap table.cmp{min-width:0}}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 ul.tk{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14px}
-.sum{border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:8px;padding:10px 14px}
+.sum{border:1px solid var(--line);border-left:3px solid var(--accent-line,var(--lime));border-radius:8px;padding:10px 14px}
 .rep .jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:12px var(--mono);color:var(--dim)} .rep .jump button{font:12px var(--mono);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink);cursor:pointer}
 dl.gl{grid-template-columns:minmax(0,140px) 1fr} dl.gl dt{color:var(--ink);font-weight:600}
 .scbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px} .scbar select{font:13px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
@@ -324,7 +325,7 @@ dl.gl{grid-template-columns:minmax(0,140px) 1fr} dl.gl dt{color:var(--ink);font-
 
 /* real PDF download (23 Oct 2026): html2pdf.js renders the sheet in light colours, without buttons */
 .report-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.report-actions .btn{min-height:44px}
-.drep{border-top:2px solid var(--lime);margin-top:14px;padding-top:10px} .drep .drbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px} .drep .drbar .note{flex:1 1 220px;margin:0} .drep iframe{display:block;width:100%;height:1400px;border:1px solid var(--line);border-radius:10px;background:#fff} #drRawBox:empty{display:none}
+.drep{border-top:2px solid var(--accent-line,var(--lime));margin-top:14px;padding-top:10px} .drep .drbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px} .drep .drbar .note{flex:1 1 220px;margin:0} .drep iframe{display:block;width:100%;height:1400px;border:1px solid var(--line);border-radius:10px;background:#fff} #drRawBox:empty{display:none}
 .rep .m small.hint{color:var(--dim);font-size:11px;cursor:help}
 #pdfWrap{position:absolute;left:0;top:0;width:1000px;overflow:hidden;height:0} #pdfSheet{width:1000px;--bg:#fff;--panel:#fff;--raise:#f1f2ec;--line:#cfd2c6;--ink:#0d0e12;--dim:#4f555f;--accent-text:#3d5200;--up:#1c7a4a;--down:#b3402f;background:#fff;color:#0d0e12;padding:0}
 #pdfSheet button:not([aria-pressed="true"]),#pdfSheet .x,#pdfSheet .cardact,#pdfSheet .report-actions,#pdfSheet .years button[id],#pdfSheet .rep .jump,#pdfSheet .rep .seas,#pdfSheet .drep,#pdfSheet .note-in textarea:placeholder-shown{display:none!important}
@@ -335,7 +336,7 @@ dl.gl{grid-template-columns:minmax(0,140px) 1fr} dl.gl dt{color:var(--ink);font-
 
 [hidden]{display:none!important}      /* 23 Oct 2026: .btn set display and showed hidden buttons (the private page showed the Log in button) */
 /* Teams view and Back navigation (21 Oct 2026) */
-nav #navBack{color:var(--ink);border-color:var(--lime)}
+nav #navBack{color:var(--ink);border-color:var(--accent-line,var(--lime))}
 .dback{display:inline-block;margin:0 0 10px;font:600 13px inherit;background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
 .teams .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:6px 0 14px}
 .teams .tbar .f{display:flex;flex-direction:column;gap:4px}
@@ -343,7 +344,7 @@ nav #navBack{color:var(--ink);border-color:var(--lime)}
 .team-picker-field{position:relative;min-width:280px}
 .team-combo{position:relative;width:100%}
 .team-combo-input-box{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:0 4px 0 10px;gap:8px;transition:border-color .15s ease,box-shadow .15s ease}
-.team-combo-input-box:focus-within{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.team-combo-input-box:focus-within{border-color:var(--accent-line,var(--lime));box-shadow:0 0 0 1px var(--accent-line,var(--lime))}
 .team-combo-badge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 .team-combo-badge:empty{display:none}
 .team-combo-badge .tlogo,.team-combo-badge .tlogo-init{width:20px;height:20px;margin-right:0}
@@ -356,7 +357,7 @@ nav #navBack{color:var(--ink);border-color:var(--lime)}
 .team-combo-pop[hidden]{display:none!important}
 .team-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:8px 10px;color:var(--ink);font:14px/1.3 var(--body);cursor:pointer;transition:background .12s ease,color .12s ease}
 .team-opt:hover,.team-opt.active{background:var(--raise);color:var(--ink)}
-.team-opt.selected{background:rgba(198,240,52,.12);color:var(--lime);font-weight:600}
+.team-opt.selected{background:rgba(198,240,52,.12);color:var(--accent-text,var(--lime));font-weight:600}
 .team-opt .tlogo{width:20px;height:20px;object-fit:contain;border-radius:3px;flex-shrink:0}
 .team-opt .tlogo-init{width:20px;height:20px;font-size:9px;flex-shrink:0;margin-right:0}
 .team-opt-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -372,18 +373,18 @@ nav #navBack{color:var(--ink);border-color:var(--lime)}
 .sqbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:12px}
 #momSec{grid-template-columns:minmax(0,1fr);min-width:0} #momBox{display:grid;gap:14px;justify-items:start;min-width:0} #momBox>.mom{justify-self:stretch} .mom-intro{font:14px/1.55 var(--body);color:var(--dim);margin:0;max-width:85ch}
 .mom .mu{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto} .mom .mu img{width:24px;height:24px;border-radius:5px;border:1px solid var(--line);background:var(--raise);display:block} .mom .mu i{font:500 11px var(--mono);font-style:normal;color:var(--dim)} .mom .ctx-row{display:flex;align-items:center;gap:10px;min-width:0;margin-top:3px} .mom .ctx-row .ctx{min-width:0} .mom .now .hd .mu img{width:28px;height:28px} .mom{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0} .mom>*{min-width:0} .mom .now .hd .meta{overflow-wrap:anywhere} .mom .mf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.mom .mf button{font:12px var(--body);border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:transparent;color:var(--dim);cursor:pointer} .mom .mf button:hover{color:var(--ink);border-color:var(--dim)} .mom .mf button[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)} .mom .mf button b{font:500 11px var(--mono);margin-left:6px;color:inherit;opacity:.85}
+.mom .mf button{font:12px var(--body);border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:transparent;color:var(--dim);cursor:pointer} .mom .mf button:hover{color:var(--ink);border-color:var(--dim)} .mom .mf button[aria-pressed="true"]{border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime))} .mom .mf button b{font:500 11px var(--mono);margin-left:6px;color:inherit;opacity:.85}
 .mom .mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end} .mom .fld{display:flex;flex-direction:column;gap:4px;min-width:0} .mom .fld span{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .mom select{font:14px var(--body);color:var(--ink);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa1ab' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line);border-radius:8px;padding:8px 30px 8px 12px;appearance:none;-webkit-appearance:none;min-height:36px;max-width:100%;cursor:pointer} .mom select:hover{border-color:var(--dim)}
 .mom .vid{position:relative;width:100%;aspect-ratio:16/9;min-height:200px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden} .mom .vid iframe,.mom .vid>div{position:absolute;inset:0;width:100%;height:100%;border:0} .mom .vid .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:14px}
 .mom .now{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)} .mom .now .hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center} .mom .now .hd b{font:700 15px var(--body)} .mom .now .hd .meta{font:12px var(--mono);color:var(--dim)}
 .mom .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .mom .tools .sp{flex:1}
-.mom .btn{min-height:32px;padding:6px 14px;font-size:13px;font-weight:600} .mom .btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)} .mom .btn.go[aria-pressed]{color:var(--lime-ink)}
-.mom .tags{display:flex;flex-wrap:wrap;gap:6px} .mom .tags button{font:12px var(--body);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--dim);cursor:pointer} .mom .tags button[aria-pressed="true"]{border-color:var(--lime);color:var(--lime)}
+.mom .btn{min-height:32px;padding:6px 14px;font-size:13px;font-weight:600} .mom .btn[aria-pressed="true"]{border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime))} .mom .btn.go[aria-pressed]{color:var(--lime-ink)}
+.mom .tags{display:flex;flex-wrap:wrap;gap:6px} .mom .tags button{font:12px var(--body);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:transparent;color:var(--dim);cursor:pointer} .mom .tags button[aria-pressed="true"]{border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime))}
 .mom .note-in{font:14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}
 .mom a.out{font:12px var(--mono);color:var(--accent-text)}
-.mom ol{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)} .mom li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer} .mom li:last-child{border-bottom:0} .mom li:hover{background:var(--raise)} .mom li[aria-current="true"]{background:var(--raise);box-shadow:inset 3px 0 0 var(--lime)} .mom li.seen .tm,.mom li.seen .lb{color:var(--dim)}
-.mom li .tm{font:13px var(--mono);color:var(--ink)} .mom li .lb{font:600 14px var(--body);color:var(--ink);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mom li .ctx{font:12px var(--mono);color:var(--dim);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mom li .rt{display:flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--dim)} .mom li .rt .up{color:var(--lime)} .mom li .rt .tg{border:1px solid var(--line);border-radius:999px;padding:1px 7px}
+.mom ol{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)} .mom li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);cursor:pointer} .mom li:last-child{border-bottom:0} .mom li:hover{background:var(--raise)} .mom li[aria-current="true"]{background:var(--raise);box-shadow:inset 3px 0 0 var(--accent-line,var(--lime))} .mom li.seen .tm,.mom li.seen .lb{color:var(--dim)}
+.mom li .tm{font:13px var(--mono);color:var(--ink)} .mom li .lb{font:600 14px var(--body);color:var(--ink);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mom li .ctx{font:12px var(--mono);color:var(--dim);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .mom li .rt{display:flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--dim)} .mom li .rt .up{color:var(--accent-text,var(--lime))} .mom li .rt .tg{border:1px solid var(--line);border-radius:999px;padding:1px 7px}
 @media (max-width:700px){.mom select,.mom .btn{min-height:44px;font-size:16px} .mom li{grid-template-columns:48px minmax(0,1fr)} .mom li .rt{grid-column:2}}
 .sqtop{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 .sqrank{display:flex;align-items:center;gap:12px} .sqemb{width:48px;height:48px;border-radius:12px;border:2px solid currentColor;display:grid;place-items:center;font:800 18px var(--display);font-stretch:118%}
@@ -402,7 +403,7 @@ button.pl{background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;
 .rt{font:500 12px var(--mono);color:var(--dim);margin-left:5px} .rt.hi{color:var(--accent-text)}
 .teamsnote{color:var(--dim);font-size:13px;margin:10px 0}
 .xlink{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;color:var(--dim);text-decoration:none}
-.xlink:hover{color:var(--ink);border-color:var(--lime)}
+.xlink:hover{color:var(--ink);border-color:var(--accent-line,var(--lime))}
 nav .xlink{margin-left:6px}
 nav{align-items:center}
 nav a.btn,nav button{white-space:nowrap}
@@ -413,7 +414,7 @@ nav a.btn,nav button{white-space:nowrap}
 .table-controls .table-view{display:flex;gap:4px;flex-wrap:wrap}.table-controls .btn{min-height:36px}
 .table-controls .btn[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#0d0e12}
 .table-controls p{margin:0;flex:1 1 260px;font-size:12px;line-height:1.5;color:var(--dim)}
-.table-player-tag{display:block;color:var(--dim);font-size:11px;line-height:1.5;margin-top:3px}.table-scroll-actions{display:flex;gap:6px}.tablebox:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.table-player-tag{display:block;color:var(--dim);font-size:11px;line-height:1.5;margin-top:3px}.table-scroll-actions{display:flex;gap:6px}.tablebox:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:3px}
 @media(min-width:761px){
  #tbl th button{padding:10px 8px;letter-spacing:.02em;font-size:11px;white-space:normal;min-height:40px}
  #tbl td{padding:10px 8px}
@@ -495,14 +496,14 @@ body[data-workspace-mode=split] #tableControls{display:none!important}
 @media(max-width:820px){.gl,.gl.gl-2{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.gl-sw{grid-template-columns:minmax(0,1fr);gap:14px}}
 .bu2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:22px}.bu2-l{display:flex;flex-direction:column;gap:4px;min-width:0}.bu2-k{font:600 10.5px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
 .bu2-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--raise)}.bu2-row>div:first-child{display:flex;flex-direction:column;gap:2px}.bu2-row>div:first-child b{font:600 14px var(--body)}.bu2-row>div:first-child small{font:400 12px/1.4 var(--body);color:var(--dim)}
-.bu2-sum{background:var(--panel);border-radius:8px;border-bottom:0;border-left:3px solid var(--lime);padding:10px 10px 10px 10px;margin-top:2px}.bu2-sum>div:first-child b{font-weight:700}
+.bu2-sum{background:var(--panel);border-radius:8px;border-bottom:0;border-left:3px solid var(--accent-line,var(--lime));padding:10px 10px 10px 10px;margin-top:2px}.bu2-sum>div:first-child b{font-weight:700}
 .bu2-tr{position:relative;height:34px}.bu2-tr>*{position:absolute}.bu2-z{top:-9px;bottom:-9px;border-left:1px dashed var(--line)}
 .bu2-b{top:11px;height:12px;border-radius:3px}.bu2-b.up{background:var(--lime)}.bu2-b.lv{background:repeating-linear-gradient(135deg,var(--down) 0 6px,color-mix(in srgb,var(--down) 80%,var(--bg)) 6px 12px)}
 .bu2-v{top:7px;font:700 15px var(--mono);white-space:nowrap;padding:0 6px}.bu2-v.up{color:var(--accent-text)}.bu2-v.dn{color:var(--down)}.bu2-v.in{color:var(--bg);top:9px;font-size:12.5px}
 .bu2-w{top:16px;height:2px;background:var(--dim)}.bu2-w::before,.bu2-w::after{content:"";position:absolute;top:-5px;width:2px;height:12px;background:var(--dim)}.bu2-w::before{left:0}.bu2-w::after{right:0}
 .bu2-dot{top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
 .bu2-axis{border-bottom:0;padding-top:0}.bu2-axis .bu2-tr{height:26px;border-top:1px solid var(--line)}.bu2-axis span{top:6px;transform:translateX(-50%);font:500 10.5px var(--mono);color:var(--dim);white-space:nowrap}.bu2-axis span:first-child{transform:none}.bu2-axis span:last-child{transform:translateX(-100%)}
-.bu2-r{border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:var(--panel);min-width:0;align-self:start}
+.bu2-r{border:1px solid var(--line);border-top:3px solid var(--accent-line,var(--lime));border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:var(--panel);min-width:0;align-self:start}
 .bu2-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}.bu2-in>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}.bu2-in small{font:500 10.5px var(--mono);letter-spacing:.03em;color:var(--dim)}.bu2-in b{font:700 17px var(--mono)}.bu2-in em{font:400 11.5px var(--body);font-style:normal;color:var(--dim)}
 .bu2-mid{font:400 12px/1.5 var(--body);color:var(--dim)}
 .bu2-tot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bu2-tot>b{font:800 46px/1 var(--display);color:var(--accent-text);letter-spacing:-.02em}
@@ -512,7 +513,7 @@ body[data-workspace-mode=split] #tableControls{display:none!important}
 @media(max-width:820px){.bu2{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.bu2-row{grid-template-columns:minmax(0,1fr)}.bu2-row>div:first-child{order:0}}
 .bu{display:flex;flex-direction:column;gap:2px;margin:6px 0 8px}.bu-row{display:flex;align-items:baseline;gap:10px;padding:7px 10px;border-radius:8px;background:var(--raise,rgba(255,255,255,.03))}
 .bu-row>span{flex:1;font-size:14px}.bu-row>span small{display:block;color:var(--dim);font-size:12.5px}.bu-row>b{font:700 16px/1 var(--mono,monospace)}.bu-row>small{color:var(--dim);font-size:12.5px}
-.bu-sum{border-left:3px solid var(--lime)}.bu-total>b{color:var(--accent-text,var(--lime));font-size:18px}
+.bu-sum{border-left:3px solid var(--accent-line,var(--lime))}.bu-total>b{color:var(--accent-text,var(--lime));font-size:18px}
 .card .note,.note{font-size:13.5px;line-height:1.6}
 .more-btn{background:none;border:0;padding:0;color:var(--accent-text,var(--lime));font:600 13px var(--body);cursor:pointer;text-decoration:underline}
 img.tlogo{background:#eef0e8;border-radius:50%;padding:2px;box-sizing:border-box}
@@ -529,14 +530,14 @@ dialog.fpai::backdrop{background:rgba(5,6,8,.55);backdrop-filter:blur(3px)}
 .fpai-id h3{margin:0;font-size:16px;letter-spacing:.08em;font-weight:900}.fpai-id h3 b{background:linear-gradient(90deg,var(--lime),#7fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fpai-id p{margin:2px 0 0;color:var(--dim);font-size:12px}.fpai-id{flex:1;min-width:0}
 .fpai-pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--accent-text,var(--lime));border:1px solid color-mix(in srgb,var(--lime) 35%,transparent);white-space:nowrap}
-.fpai-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.fpai-x:hover{border-color:var(--lime)}
+.fpai-x{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.fpai-x:hover{border-color:var(--accent-line,var(--lime))}
 .fpai-main{flex:1;display:flex;flex-direction:column;min-height:0}.fpai-body{padding:28px 22px;overflow:auto}
 .fpai-log{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
 .fpai-hello{margin:auto 0;text-align:center;padding:12px 4px}.fpai-hello h4{font-size:22px;margin:14px 0 6px;font-weight:800}.fpai-hello p{color:var(--dim);margin:0 auto 18px;max-width:380px;font-size:14px}
 .fpai-hello .fpai-orb{margin:0 auto}
 .fpai-starts{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
 .fpai-starts button{background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left;line-height:1.35;transition:border-color .15s,transform .15s}
-.fpai-starts button:hover{border-color:var(--lime);transform:translateY(-1px)}.fpai-starts b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--lime));margin-bottom:3px}
+.fpai-starts button:hover{border-color:var(--accent-line,var(--lime));transform:translateY(-1px)}.fpai-starts b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--lime));margin-bottom:3px}
 .fpai-q{align-self:flex-end;max-width:85%;background:color-mix(in srgb,var(--lime) 16%,var(--panel));border:1px solid color-mix(in srgb,var(--lime) 30%,transparent);padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;white-space:pre-wrap}
 .fpai-a{display:flex;gap:10px;align-items:flex-start}.fpai-a .fpai-orb{width:28px;height:28px;border-radius:9px}.fpai-a .fpai-orb svg{width:15px;height:15px}
 .fpai-ac{flex:1;min-width:0;background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 14px;font-size:14px;line-height:1.55}
@@ -549,7 +550,7 @@ dialog.fpai::backdrop{background:rgba(5,6,8,.55);backdrop-filter:blur(3px)}
 @keyframes fpaiDot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:none}}
 .fpai-comp{padding:12px 16px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,black)}
 .fpai-box{display:flex;align-items:flex-end;gap:8px;background:var(--bg,#0b0d10);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 14px;transition:border-color .15s,box-shadow .15s}
-.fpai-box:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 18%,transparent)}
+.fpai-box:focus-within{border-color:var(--accent-line,var(--lime));box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 18%,transparent)}
 .fpai-box textarea#qaIn{width:auto;border:0;border-radius:0;box-shadow:none}.fpai-box textarea{flex:1;resize:none;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;line-height:1.45;max-height:160px;padding:6px 0;outline:none}
 .fpai-send{width:38px;height:38px;border-radius:12px;border:0;background:var(--lime);display:grid;place-items:center;cursor:pointer;flex:none}.fpai-send svg{width:18px;height:18px;fill:var(--lime-ink,#0b0d10)}.fpai-send:disabled{opacity:.4;cursor:wait}
 .fpai-row{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -559,7 +560,7 @@ dialog.fpai::backdrop{background:rgba(5,6,8,.55);backdrop-filter:blur(3px)}
 .fpai-use{margin:0 0 8px;font-size:12px;color:var(--dim)}.fpai-fine{margin:8px 0 0;font-size:11px;color:var(--dim)}
 .fpai-hero{text-align:center}.fpai-hero h4{font-size:22px;margin:14px 0 6px}.fpai-hero p{color:var(--dim)}
 .fpai-packs{display:grid;gap:10px;margin:22px 0 10px}.fpai-packs button{display:flex;justify-content:space-between;align-items:center;background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:14px 16px;font:inherit;cursor:pointer}
-.fpai-packs button:hover{border-color:var(--lime)}.fpai-packs b{font-size:15px}.fpai-packs span{color:var(--accent-text,var(--lime));font-weight:800}
+.fpai-packs button:hover{border-color:var(--accent-line,var(--lime))}.fpai-packs b{font-size:15px}.fpai-packs span{color:var(--accent-text,var(--lime));font-weight:800}
 .fpai-off{margin:auto 0;text-align:center;padding:20px}.fpai-off h4{font-size:18px;margin:14px 0 6px}.fpai-off p{color:var(--dim);font-size:14px;max-width:360px;margin:0 auto}
 @media (max-width:640px){.fpai-starts{grid-template-columns:1fr}.fpai-seg button i{display:none}}
 
@@ -573,20 +574,20 @@ dialog.fplab[open]{display:flex;animation:fpaiIn .22s ease-out} dialog.fplab::ba
 .fplab h4{margin:22px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}.fplab h4:first-child{margin-top:0}.fplab h4 small{text-transform:none;letter-spacing:0;font-weight:500}
 .fplab-view{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}.fplab-view button{border:0;background:transparent;color:var(--dim);font:inherit;font-weight:700;font-size:13px;padding:8px 16px;border-radius:999px;cursor:pointer}.fplab-view button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink,#0b0d10)}
 .fplab-strats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.fplab-strats button{background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}.fplab-strats button:hover{border-color:var(--lime);transform:translateY(-1px)}
-.fplab-strats button[aria-pressed="true"]{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,transparent)}.fplab-strats b{display:block;font-size:13px}.fplab-strats span{display:block;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.35}
+.fplab-strats button{background:var(--raise,rgba(255,255,255,.03));border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s,transform .15s}.fplab-strats button:hover{border-color:var(--accent-line,var(--lime));transform:translateY(-1px)}
+.fplab-strats button[aria-pressed="true"]{border-color:var(--accent-line,var(--lime));background:color-mix(in srgb,var(--lime) 10%,transparent)}.fplab-strats b{display:block;font-size:13px}.fplab-strats span{display:block;font-size:12px;color:var(--dim);margin-top:2px;line-height:1.35}
 .fplab-part{display:grid;grid-template-columns:150px 1fr 96px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.fplab-part:last-child{border-bottom:0}
 .fplab-part>span b{display:block;font-size:14px}.fplab-part>span small{color:var(--dim);font-size:11px}
 .fplab-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;height:34px}
 .fplab-steps::before{content:"";position:absolute;left:10%;right:10%;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--line)}
 .fplab-steps i{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--lime)}
 .fplab-steps button{position:relative;z-index:1;justify-self:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--panel);cursor:pointer;padding:0}
-.fplab-steps button:hover{border-color:var(--lime)}.fplab-steps button.mid{width:14px;height:14px}.fplab-steps button[aria-checked="true"]{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 22%,transparent)}
+.fplab-steps button:hover{border-color:var(--accent-line,var(--lime))}.fplab-steps button.mid{width:14px;height:14px}.fplab-steps button[aria-checked="true"]{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 22%,transparent)}
 .fplab-part output{font-size:13px;font-weight:700;text-align:right}.fplab-part output.up{color:var(--up,#6fe08a)}.fplab-part output.down{color:var(--down,#ff7a7a)}.fplab-part output.std{color:var(--dim);font-weight:500}
 .fplab-rules{display:grid;gap:8px}.fplab-rule{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--raise,rgba(255,255,255,.03))}.fplab-rule>div{flex:1;font-size:13px}.fplab-rule b{font-size:14px}.fplab-rule small{color:var(--dim)}
 .fplab-rule .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .fplab-chip{font-family:var(--body)!important;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;background:transparent;color:var(--ink);font-family:inherit;cursor:pointer;line-height:1.3}
-.fplab-chip:hover{border-color:var(--lime)}.fplab-chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink,#0b0d10);border-color:var(--lime);font-weight:700}.fplab-chip em{font-style:normal;opacity:.6;font-size:11px}
+.fplab-chip:hover{border-color:var(--accent-line,var(--lime))}.fplab-chip[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink,#0b0d10);border-color:var(--lime);font-weight:700}.fplab-chip em{font-style:normal;opacity:.6;font-size:11px}
 .fplab-x{background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer;line-height:1}.fplab-x:hover{color:var(--ink)}
 .fplab-form{border:1px solid color-mix(in srgb,var(--lime) 40%,var(--line));border-radius:14px;padding:14px;background:color-mix(in srgb,var(--lime) 4%,transparent)}
 .fplab-form>label{display:block;font-size:12px;color:var(--dim);margin-bottom:10px}.fplab-form input[type=text],.fplab-form input[type=search],.fplab-form input[type=number]{width:100%;box-sizing:border-box;background:var(--bg,#0b0d10);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;margin-top:4px}
@@ -594,7 +595,7 @@ dialog.fplab[open]{display:flex;animation:fpaiIn .22s ease-out} dialog.fplab::ba
 .fplab-f input[type=search]{margin:0 0 6px}.fplab-nums{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--dim)}.fplab-nums input{width:80px!important}
 .fplab-count{font-size:13px;margin:10px 0;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.04)}.fplab-count b{color:var(--accent-text,var(--lime))}
 .fplab-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.fplab-add{width:100%;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}.fplab-add:hover{border-color:var(--lime);color:var(--accent-text,var(--lime))}
+.fplab-add{width:100%;border:1px dashed var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:12px;font:inherit;font-weight:700;cursor:pointer}.fplab-add:hover{border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime))}
 .fplab-list{list-style:none;margin:0;padding:0;font-size:13px}.fplab-list li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
 .fplab-list .rk{font-family:var(--mono);color:var(--dim);text-align:right}.fplab-list small{color:var(--dim)}.fplab-mv{font-size:12px;font-weight:700;font-family:var(--mono)}.fplab-mv.up{color:var(--up,#6fe08a)}.fplab-mv.down{color:var(--down,#ff7a7a)}.fplab-mv.same{color:var(--dim);font-weight:400}
 .fplab-stat{display:flex;gap:10px;margin:0 0 12px}.fplab-stat div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.fplab-stat b{display:block;font-size:22px}.fplab-stat span{font-size:11px;color:var(--dim)}
@@ -620,13 +621,13 @@ dialog.fplab[open]{display:flex;animation:fpaiIn .22s ease-out} dialog.fplab::ba
    Premium did: team logo as the brand ("by flexpick" under it), near-black page with a glow in the team colour, filled active nav, a team banner on
    the start page, the logo in FLEXPICK AI and the formula lab. Only with <html data-team>; the Flexpick look is untouched. */
 html[data-team]:not([data-theme=light]) body{background:radial-gradient(900px 420px at 8% -120px,color-mix(in srgb,var(--team-accent) 22%,transparent),transparent 70%),radial-gradient(700px 380px at 100% 0,color-mix(in srgb,var(--team-accent) 9%,transparent),transparent 70%),#050506;background-attachment:fixed}
-html[data-team] .wrap.app-shell>header{border-bottom:2px solid var(--team-accent)}
+html[data-team] .wrap.app-shell>header{border-bottom:2px solid var(--accent-line,var(--team-accent))}
 html[data-team] nav a[data-route][aria-current=page]{background:var(--team-accent)!important;color:var(--team-accent-ink)!important;box-shadow:none!important;border-radius:9px!important}
-html[data-team] .brand.tl-on{gap:12px}.brand .tl-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px var(--team-accent)}
+html[data-team] .brand.tl-on{gap:12px}.brand .tl-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#fff;padding:3px;box-shadow:0 0 0 2px var(--accent-line,var(--team-accent))}
 .brand .tl-name{display:flex;flex-direction:column;line-height:1}.brand .tl-name small{font:600 10px/1 var(--mono,monospace);letter-spacing:.14em;color:var(--dim);margin-top:5px;font-stretch:100%;text-transform:uppercase}
 .tl-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid color-mix(in srgb,var(--team-accent) 55%,transparent);background:color-mix(in srgb,var(--team-accent) 14%,transparent);font:700 12px/1 var(--body);color:var(--ink);white-space:nowrap}
-.tl-badge img{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;padding:2px}.tl-badge.big{padding:0;border:0;background:none}.tl-badge.big img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 2px var(--team-accent);padding:4px}
-.tl-eyebrow{display:block;font:700 11px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--team-accent,var(--lime));margin-bottom:6px}
+.tl-badge img{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;padding:2px}.tl-badge.big{padding:0;border:0;background:none}.tl-badge.big img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 0 2px var(--accent-line,var(--team-accent));padding:4px}
+.tl-eyebrow{display:block;font:700 11px/1 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text,var(--team-accent,var(--lime)));margin-bottom:6px}
 #tlHero{display:flex;align-items:center;gap:18px;margin:4px 0 18px;padding:18px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--team-accent) 45%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--team-accent) 26%,transparent),transparent 65%),var(--panel)}
 #tlHero img{width:72px;height:72px;border-radius:16px;background:#fff;object-fit:contain;padding:6px;flex:none}#tlHero h2{margin:0;font:900 28px/1.05 var(--display);font-stretch:112%;letter-spacing:-.02em}#tlHero p{margin:6px 0 0;color:var(--dim);font-size:14px}
 #tlHero .tl-go{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}@media(max-width:700px){#tlHero{flex-wrap:wrap}#tlHero img{width:52px;height:52px}#tlHero h2{font-size:22px}#tlHero .tl-go{margin-left:0}}
@@ -635,7 +636,7 @@ html[data-team] .fplab-top{background:linear-gradient(110deg,color-mix(in srgb,v
 
 /* 7 Dec 2026 (Can: part by part "too much AI slop text"): visual part cards, rings and bars, text only in tooltips */
 .gp2-over{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 14px}
-.gp2-tile{font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)!important;text-decoration:none!important}.gp2-tile:hover{border-color:var(--lime)}
+.gp2-tile{font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink)!important;text-decoration:none!important}.gp2-tile:hover{border-color:var(--accent-line,var(--lime))}
 .gp2-tile b{display:block;font-size:13px}.gp2-tile small{display:block;font-size:12px;color:var(--dim);margin-top:2px}
 .gp2-ring{--c:var(--dim);flex:none;width:var(--sz,54px);height:var(--sz,54px);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--q)*1%),color-mix(in srgb,var(--ink) 10%,transparent) 0)}
 .gp2-ring b{width:calc(var(--sz,54px) - 10px);height:calc(var(--sz,54px) - 10px);border-radius:50%;background:var(--panel);display:grid;place-items:center;font:800 calc(var(--sz,54px)*.34)/1 var(--body);font-variant-numeric:tabular-nums}
@@ -745,7 +746,7 @@ nav button[aria-current=page]{background:var(--raise);color:var(--ink);border-co
 .btn{font-family:var(--body);border-radius:999px;min-height:36px;padding:8px 16px}
 .btn.go{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
 .btn:hover:not(:disabled){border-color:var(--dim)}
-.btn.go:hover:not(:disabled){border-color:var(--lime);filter:brightness(1.04)}
+.btn.go:hover:not(:disabled){border-color:var(--accent-line,var(--lime));filter:brightness(1.04)}
 .home{gap:40px;margin-top:20px}
 .hero{padding:12px 0 0}
 .hero h2{font-size:56px;line-height:1.05;letter-spacing:-.035em;font-stretch:112%;max-width:17ch}
@@ -896,7 +897,7 @@ footer{font-size:12px;max-width:none;padding-top:24px;gap:12px;line-height:1.5}
 .app-sidebar .brand{font-size:27px;flex-shrink:0;text-decoration:none!important;color:var(--ink)!important}.app-sidebar .brand:hover,.app-sidebar .brand:visited{text-decoration:none!important;color:var(--ink)!important}.app-sidebar .game-switch{align-self:center;margin:0}
 .app-sidebar nav{display:flex;flex-direction:row;justify-content:flex-end;align-items:center;gap:12px;margin-left:auto;width:auto}
 .app-sidebar nav button,.app-sidebar nav a:not(.btn):not(.xlink),.app-sidebar nav a:not(.btn):not(.xlink):visited{padding:10px 14px;white-space:nowrap;border:0;background:transparent;color:var(--dim);text-decoration:none;font:500 14px/1.4 var(--body);cursor:pointer}.app-sidebar nav button:hover,.app-sidebar nav a:not(.btn):not(.xlink):hover,.app-sidebar nav a:not(.btn):not(.xlink):visited:hover{color:var(--ink);text-decoration:none}
-.app-sidebar nav button[aria-current=page],.app-sidebar nav a[aria-current=page]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--lime);border-radius:0}
+.app-sidebar nav button[aria-current=page],.app-sidebar nav a[aria-current=page]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--accent-line,var(--lime));border-radius:0}
 .app-sidebar .xlink{margin:0 0 0 8px;align-self:center}.app-sidebar #navAccess{display:none}
 .workspace-main{padding:32px 40px 48px;max-width:1800px;margin:auto}
 .workspace-startup{padding:40px 0;color:var(--dim);font-size:14px}
@@ -943,12 +944,12 @@ body[data-workspace-mode=table] #tblBox{display:block}
 .ws-list-head{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0 16px;gap:12px}
 .ws-list-head h3{font-size:18px;margin:0}.ws-list-head span{font:10px var(--mono);color:var(--dim)}
 #wsRows{max-height:1000px;overflow:auto;scrollbar-color:var(--line) var(--bg);padding-right:8px}
-.ws-entry{position:relative}.ws-save{position:absolute;right:12px;top:15px;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--dim);font-size:20px;cursor:pointer}.ws-save[aria-pressed=true]{color:var(--accent-text);border-color:var(--accent-text)}.ws-save:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.ws-candidate .ws-title{padding-right:42px}
+.ws-entry{position:relative}.ws-save{position:absolute;right:12px;top:15px;display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--dim);font-size:20px;cursor:pointer}.ws-save[aria-pressed=true]{color:var(--accent-text);border-color:var(--accent-text)}.ws-save:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}.ws-candidate .ws-title{padding-right:42px}
 .ws-candidate{width:100%;display:block;text-align:left;padding:20px 16px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);cursor:pointer}
 .ws-candidate:hover{background:var(--panel)}.ws-candidate[aria-pressed=true]{background:var(--raise);border-radius:12px}
 .ws-candidate .ws-title{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .ws-candidate strong{font:700 19px/1.3 var(--sans,Archivo,Arial,sans-serif);overflow-wrap:anywhere}
-.ws-candidate .ws-tier{white-space:nowrap;border:1px solid var(--line);padding:3px 7px;font:10px var(--mono);color:var(--lime);border-radius:4px}
+.ws-candidate .ws-tier{white-space:nowrap;border:1px solid var(--line);padding:3px 7px;font:10px var(--mono);color:var(--accent-text,var(--lime));border-radius:4px}
 .ws-candidate p{font-size:12px;color:var(--dim);margin:8px 0 16px;overflow-wrap:anywhere}
 .ws-candidate .ws-team-logo{width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px}.ws-candidate .ws-team-logo[hidden]{display:none}
 .ws-candidate .ws-range{display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);margin:12px 0;gap:16px}
@@ -1002,7 +1003,7 @@ dialog#dlg.inline-player:not([open]){display:none}#dlg.inline-player .card{paddi
 .private-home .hero{align-self:start}.workspace-main .private-home .hero h2{font-size:clamp(36px,4vw,52px);max-width:15ch}.workspace-main .private-home .hero .lead{max-width:48ch;line-height:1.65}
 .workspace-main .private-home .sample{padding:0;background:transparent;border:0;border-radius:0}.private-home .sample .hd{display:block;padding-bottom:16px;margin:0}.private-home .sample h3{font-size:22px;margin-bottom:8px}.private-home .sample .meta{display:block;line-height:1.6}
 .private-home .srow{grid-template-columns:28px minmax(100px,1fr) minmax(36px,.8fr) 112px;gap:10px;padding:13px 0}.private-home .srow .nm small{line-height:1.5}.private-home .srow .val small{font-size:12px;line-height:1.4;white-space:nowrap}
-.private-home .dots{justify-content:flex-start;flex-wrap:wrap;gap:8px;padding-top:16px}.private-home .dots button{width:auto;height:auto;min-height:32px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--dim);background:transparent;font:12px var(--body)}.private-home .dots button[aria-pressed=true]{border-color:var(--lime);color:var(--lime);background:transparent}.private-home .dots button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.private-home .dots{justify-content:flex-start;flex-wrap:wrap;gap:8px;padding-top:16px}.private-home .dots button{width:auto;height:auto;min-height:32px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--dim);background:transparent;font:12px var(--body)}.private-home .dots button[aria-pressed=true]{border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime));background:transparent}.private-home .dots button:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 .private-home .sample .note{line-height:1.6;margin:16px 0 0}.workspace-main .private-home .feat{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}.workspace-main .private-home .feat>div{padding:24px 0}.private-home .feat h3{font-size:20px}.private-home .feat p{line-height:1.6}
 .private-home .evi{gap:32px}.private-home .evi div.me{padding:20px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}.private-home .evi small{line-height:1.6}.private-home #eviNote{max-width:100ch;line-height:1.6;margin-top:16px}
 .private-home .contact{padding:24px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}.private-home .contact .mail{display:inline-block;margin-top:8px}
@@ -1027,7 +1028,7 @@ dialog#dlg.inline-player:not([open]){display:none}#dlg.inline-player .card{paddi
 #viewLists .filter-role-row .tabs{margin:0;padding:0;gap:6px;scrollbar-width:thin;flex-wrap:wrap}.filter-role-row .tabs button{border-radius:7px;min-height:36px;padding:8px 14px;background:transparent;border-color:transparent;font-size:13px}.filter-role-row .tabs button:hover{background:var(--raise)}.filter-role-row .tabs button:is([aria-selected=true],[aria-pressed=true]){background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 #viewLists #fbar>.f{grid-column:auto}.scouting-filter-panel #fbar{margin:0;padding:0!important;border:0;gap:12px 16px;grid-template-columns:minmax(180px,1.1fr) minmax(200px,1.15fr) minmax(130px,.8fr) minmax(160px,1fr) minmax(180px,1.2fr)}#viewLists .scouting-filter-panel label,#viewLists .scouting-filter-panel .lab{font-size:12px;line-height:1.5;letter-spacing:.06em;margin-bottom:2px;color:var(--dim)}
 .scouting-filter-panel .f input,.scouting-filter-panel .f select,.scouting-filter-panel .mselb,.scouting-filter-panel .fp-filter>summary{min-height:42px;border-radius:8px;background:var(--bg);font-size:14px;max-width:none;width:100%}.scouting-filter-panel #view{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-height:42px;align-items:stretch;width:100%}.scouting-filter-panel #view button{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;max-width:none;border-radius:8px;min-height:42px;padding:8px 12px;font-size:14px}
-.scouting-filter-panel .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;width:100%;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}.scouting-filter-panel .filter-actions .btn{font-family:var(--body);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}.scouting-filter-panel .filter-actions .btn:hover{background:var(--raise);border-color:var(--dim)}.scouting-filter-panel #moreFilters{background:var(--bg);color:var(--ink)}#fbar.advanced-open #moreFilters{background:var(--raise);border-color:var(--lime);color:var(--lime)}#viewLists #resetF{width:auto;background:transparent;border-color:transparent;color:var(--dim);font-weight:500}#viewLists #resetF:hover{background:var(--raise);border-color:var(--line);color:var(--ink)}
+.scouting-filter-panel .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;width:100%;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}.scouting-filter-panel .filter-actions .btn{font-family:var(--body);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}.scouting-filter-panel .filter-actions .btn:hover{background:var(--raise);border-color:var(--dim)}.scouting-filter-panel #moreFilters{background:var(--bg);color:var(--ink)}#fbar.advanced-open #moreFilters{background:var(--raise);border-color:var(--accent-line,var(--lime));color:var(--accent-text,var(--lime))}#viewLists #resetF{width:auto;background:transparent;border-color:transparent;color:var(--dim);font-weight:500}#viewLists #resetF:hover{background:var(--raise);border-color:var(--line);color:var(--ink)}
 #listAssistance .lab,#phSortBox label{font-size:12px}#listAssistance{margin:0 0 12px;border-top:0;border-bottom:1px solid var(--line)}#listAssistance>summary{font-size:13px;padding:12px 0;color:var(--dim)}#listAssistance>summary:hover{color:var(--ink)}
 .results-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:12px 0 16px;border-bottom:1px solid var(--line);min-width:0}.results-views,.results-actions,.shortlist-target{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}.results-views #modeSeg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--panel);gap:2px}.results-views #modeSeg button{min-height:32px;padding:6px 14px;border:0;border-radius:5px;background:transparent;font:500 13px var(--body);color:var(--dim)}.results-views #modeSeg button[aria-pressed=true]{background:var(--lime);color:var(--lime-ink)}
 .results-toolbar .btn{min-height:38px;border-radius:8px;padding:8px 12px;font-size:13px}.results-actions .btn{border-color:transparent;background:transparent;color:var(--dim)}.results-actions .btn:hover{border-color:var(--line);background:var(--panel);color:var(--ink)}.results-views .ws-switch{margin-left:0!important}.results-views #phSortBox{flex-direction:row;align-items:center}
@@ -1058,8 +1059,8 @@ dialog#dlg.inline-player:not([open]){display:none}#dlg.inline-player .card{paddi
 .table-player-cell{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;min-width:0}
 .table-player-cell .star{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:22px;height:22px;min-width:22px;font-size:16px;line-height:1;color:var(--dim);border-radius:4px;transition:color .15s ease,transform .12s ease;margin:0;padding:0}
 .table-player-cell .star:hover{color:var(--ink);transform:scale(1.18)}
-.table-player-cell .star.on{color:var(--lime)}
-.table-player-cell .star:focus-visible{outline:2px solid var(--lime)}
+.table-player-cell .star.on{color:var(--accent-text,var(--lime))}
+.table-player-cell .star:focus-visible{outline:2px solid var(--accent-line,var(--lime))}
 .table-player-info{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
 .table-player-name-row{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.25}
 .table-player-name{font-weight:700;color:var(--ink)}
@@ -1088,7 +1089,7 @@ dialog#dlg.inline-player:not([open]){display:none}#dlg.inline-player .card{paddi
 .card-secondary-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}.card-secondary[open]{flex-basis:100%}
 .private-note{border-block:1px solid var(--line);padding:8px 0}.private-note>summary{font:500 13px var(--body);color:var(--dim);cursor:pointer;min-height:28px;align-content:center}.private-note .note-in{margin-top:8px}
 .mom .moment-choice{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit;align-items:center;width:100%;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
-.mom .moment-choice:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.mom .moment-choice:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:4px}
 @media(max-width:700px){
  .workspace-main:has(#viewLists:not([hidden])){padding-top:10px}
  .workspace-main:has(#viewLists:not([hidden])) .stamp{gap:4px 12px;font-size:12px;margin-bottom:10px}
@@ -1298,7 +1299,7 @@ body.printing .private-note>summary,#pdfSheet .private-note>summary{display:none
 #dlg .cbar-nav::-webkit-scrollbar{display:none}
 #dlg .cbar-nav button{flex:none;background:transparent;border:0;color:var(--dim);font:600 12.5px var(--body);padding:0 9px;min-height:36px;border-radius:8px;cursor:pointer}
 #dlg .cbar-nav button:hover{color:var(--ink);background:var(--bg)}
-#dlg .cbar-nav button:focus-visible,#dlg .cbar #closeCard:focus-visible,#dlg .chip-key summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#dlg .cbar-nav button:focus-visible,#dlg .cbar #closeCard:focus-visible,#dlg .chip-key summary:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 #dlg .cbar #closeCard{flex:none;margin:0 0 0 auto;min-width:64px;height:44px;min-height:44px;max-height:44px;padding:0 14px;float:none;position:static}
 #dlg h3.sec,#dlg .report-actions,#dlg #statsBox,#dlg #repBox{scroll-margin-top:68px}
 #dlg #cardName:focus,#dlg h3.sec[tabindex]:focus{outline:none!important;box-shadow:none!important}
@@ -1344,7 +1345,7 @@ html:has(#cmpTray:not([hidden])){scroll-padding-bottom:110px}
 /* LIST-5 + QA-3: tier pill; colour only for tier 1 and 2 */
 .tierpill{display:inline-block;font:600 12px var(--mono);letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:1px 8px;color:var(--dim);white-space:nowrap}
 .tierpill.t1{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)}
-.tierpill.t2{border-color:var(--lime);color:var(--accent-text)}
+.tierpill.t2{border-color:var(--accent-line,var(--lime));color:var(--accent-text)}
 /* LIST-11 (narrow): no tagline line, one-line status strip, compact table header */
 #viewLists .list-heading p{display:none}
 #viewLists .list-heading{margin-bottom:12px}
@@ -1369,7 +1370,7 @@ nav a[data-route],nav a[data-route]:visited{background:transparent;border:1px so
 nav a[data-route]:hover{color:var(--ink);text-decoration:none}
 .app-sidebar nav a[data-route],.app-sidebar nav a[data-route]:visited{padding:10px 14px;border:0;background:transparent;color:var(--dim);font:500 14px/1.4 var(--body)}
 .app-sidebar nav a[data-route]:hover{color:var(--ink)}
-.app-sidebar nav a[data-route][aria-current=page]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--lime);border-radius:0}
+.app-sidebar nav a[data-route][aria-current=page]{background:transparent;color:var(--ink);box-shadow:inset 0 -2px var(--accent-line,var(--lime));border-radius:0}
 nav a[data-route]{min-height:40px}
 @media(max-width:700px){.wrap.app-shell>header nav a[data-route]{padding-inline:12px;flex-shrink:0;font-size:14px}}
 /* A11Y-10: control edges at 3:1 or more (table and card dividers keep --line) */
@@ -1380,7 +1381,7 @@ footer a:hover{color:var(--ink)}
 /* PERF-2b: clear loading state; the nav looks inactive until the data is in */
 .workspace-startup:not([hidden]){display:flex;align-items:center;gap:12px;color:var(--ink)}
 .workspace-startup.failed::before{display:none!important}
-.workspace-startup:not([hidden])::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--lime);animation:fpSpin .9s linear infinite}
+.workspace-startup:not([hidden])::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--accent-line,var(--lime));animation:fpSpin .9s linear infinite}
 @keyframes fpSpin{to{transform:rotate(360deg)}}
 .app-shell:has(#workspaceStartup:not([hidden])) nav :is(a[data-route],button){opacity:.45;cursor:progress}
 .app-shell:has(#workspaceStartup:not([hidden])) #navSoloQueue{visibility:hidden}
@@ -1396,9 +1397,9 @@ body:is([data-page=teams],[data-page=leagues],[data-page=method]) #stamp .covera
 .sl-store{margin:-8px 0 14px;color:var(--dim);font-size:13px;line-height:1.5}
 .sl-prompt-hint{margin:6px 0 0;color:var(--dim);font-size:12px;min-height:1.4em}.sl-prompt-hint.bad{color:var(--warn)}
 .sl-noteedit{margin-top:6px}.sl-noteedit summary{cursor:pointer;color:var(--accent-text);font-size:13px;width:max-content}
-.sl-noteedit summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-radius:3px}
+.sl-noteedit summary:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px;border-radius:3px}
 .sl-noteedit textarea{display:block;width:100%;max-width:520px;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;font:13px/1.5 var(--body);resize:vertical}
-.sl-noteedit textarea:focus-visible{outline:2px solid var(--lime);outline-offset:1px}
+.sl-noteedit textarea:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:1px}
 .sl-noteedit small{display:block;color:var(--dim);font-size:12px;margin-top:4px}
 .sl-bad strong{color:var(--warn)}
 .n14-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:10px 14px;background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:14px}
@@ -1411,10 +1412,10 @@ body:is([data-page=teams],[data-page=leagues],[data-page=method]) #stamp .covera
 .n14-lgtile h4{margin:0 0 8px;font:600 14px/1.3 var(--body);color:var(--ink)}.n14-lgtile h4 small{color:var(--dim);font-weight:400;font-size:12px}
 .n14-tilechips{display:flex;flex-wrap:wrap;gap:6px}
 .n14-tm{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 9px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:13px/1.2 var(--body);cursor:pointer}
-.n14-tm:hover{border-color:var(--lime)}.n14-tm:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.n14-tm:hover{border-color:var(--accent-line,var(--lime))}.n14-tm:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 .n14-lgname{margin-top:-4px}
 .n14-tier{display:inline-block;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:12px;white-space:nowrap;color:var(--dim)}
-.n14-tier.t1{color:var(--accent-text);border-color:var(--lime)}.n14-tier.t2{color:var(--info);border-color:var(--info)}
+.n14-tier.t1{color:var(--accent-text);border-color:var(--accent-line,var(--lime))}.n14-tier.t2{color:var(--info);border-color:var(--info)}
 @media (pointer:coarse){.n14-tm{min-height:44px}.sl-noteedit summary{padding:10px 0}}
 </style>
 <style id="n14-mobile">
@@ -1530,7 +1531,7 @@ body:is([data-page=teams],[data-page=leagues],[data-page=method]) #stamp .covera
 /* QA-9: notice when a link asked for a roster year that does not exist */
 .int-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;color:var(--dim);font-size:13px}
 .int-note button{font:600 12px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:30px}
-.int-note button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.int-note button:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 @media(pointer:coarse){.int-note button{min-height:44px}}
 /* QA-15: Ctrl+P with a card open prints the card only, without the buttons */
 @media print{
@@ -1609,7 +1610,7 @@ svg.n14-radar.n14-dim polygon[fill="var(--lime)"]{fill-opacity:.1;stroke-dasharr
 /* 14 Nov 2026, pass 2: win back the first screen (lists and card), phone nav in two rows, card bar on phones */
 /* card: the Sample tile's counting lines fold away */
 #dlg .gl-c details.smp-more>summary{cursor:pointer;color:var(--dim);font:400 12.5px/1.5 var(--body);list-style-position:inside}
-#dlg .gl-c details.smp-more>summary:hover{color:var(--ink)} #dlg .gl-c details.smp-more>summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#dlg .gl-c details.smp-more>summary:hover{color:var(--ink)} #dlg .gl-c details.smp-more>summary:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 #dlg .gl-c details.smp-more small{display:block;margin-top:6px;font:400 12.5px/1.5 var(--body);color:var(--dim)}
 #dlg .gl-c small.smp-v{font:400 12.5px/1.5 var(--body);color:var(--dim)}
 @media print{#dlg .gl-c details.smp-more>summary{display:none} #dlg .gl-c details.smp-more small{display:block}}
@@ -1643,7 +1644,7 @@ svg.n14-radar.n14-dim polygon[fill="var(--lime)"]{fill-opacity:.1;stroke-dasharr
 :is(#viewLeagues,#viewTeams) table :is(td,th){vertical-align:middle}
 /* one tier badge: Leagues uses the list's pill look (mono, Tier 1 solid lime, Tier 2 lime outline) */
 .n14-tier{font:600 12px var(--mono);letter-spacing:.02em;padding:1px 8px;border:1px solid var(--line);color:var(--dim)}
-.n14-tier.t1{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)} .n14-tier.t2{border-color:var(--lime);color:var(--accent-text)}
+.n14-tier.t1{background:var(--lime);border-color:var(--lime);color:var(--lime-ink)} .n14-tier.t2{border-color:var(--accent-line,var(--lime));color:var(--accent-text)}
 /* ghost buttons (List actions, Rename, Delete list, Clear shortlist) keep their quiet look; a disabled button keeps the faint border */
 .workspace-main .btn:disabled:not(.go):not(.on){border-color:var(--line)}
 .workspace-main :is(.results-actions,.sl-edit-actions) .btn:not(.go):not(.on){border-color:transparent}
@@ -1794,7 +1795,7 @@ html.pf-phone #viewLists .pf-row #view{display:flex;gap:4px;width:100%}
 html.pf-phone #viewLists .pf-row #view button{flex:1 1 auto;min-width:0;min-height:44px;padding:0 6px;justify-content:center;font-size:13px;white-space:nowrap}
 html.pf-phone #viewLists #moreFilters{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--line-strong,var(--dim));border-radius:10px;background:var(--bg);color:var(--ink);font:600 13.5px/1 var(--body)}
 html.pf-phone #viewLists #moreFilters .pf-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--lime);color:#0d0e12;font:700 11px/1 var(--mono)}
-html.pf-phone #viewLists #moreFilters:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+html.pf-phone #viewLists #moreFilters:focus-visible{outline:2px solid var(--accent-line,var(--lime));outline-offset:2px}
 /* active filters stay on the page as one line that scrolls sideways; Role and List are not repeated there (the row above shows them) */
 html.pf-phone #viewLists #listQuick{margin:8px 0 0;gap:0}
 html.pf-phone #viewLists #listChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -1829,7 +1830,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
 /* Game Changers page (5 Dec 2026): the Shortlists rules apply through gcCss(); these lines only cover the Game Changers lists and sheets */
 .gc-page .gc-apart{margin:0 0 16px;max-width:1100px}.gc-page .gc-stamp{margin:0 0 12px}.gc-page .gc-method>div{padding:8px 0 4px;color:var(--dim);font-size:14px;line-height:1.65;max-width:980px}.gc-page .gc-method b{color:var(--ink)}
 #gcView button small{font:500 11px var(--mono);opacity:.75}.gc-page .gc-views{margin:0 0 14px}.gc-page .gc-views .seg{flex-wrap:wrap}
-#card .gc-apart-note{border-left:3px solid var(--lime);padding:6px 0 6px 12px}
+#card .gc-apart-note{border-left:3px solid var(--accent-line,var(--lime));padding:6px 0 6px 12px}
 #card .slist.gc-stats li{grid-template-columns:minmax(0,2.4fr) minmax(60px,.7fr) minmax(60px,.6fr)}
 #card .slist.gc-split li{grid-template-columns:50px minmax(0,1.6fr) repeat(5,minmax(52px,.7fr))}
 #card .slist.gc-champs li{grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(52px,.6fr))}
@@ -1868,6 +1869,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
       <button type="button" class="navtool" id="navLab" title="Your team's own formula: relative sliders per role, only your lists change">Formula lab</button>
       <a href="soloq/" id="navSoloQueue">Solo queue</a>
       <a id="navGC" href="#gc" data-route title="Women's competitions: a section of its own, rated apart from every other list">Game Changers</a>
+      <a id="navSettings" href="#settings" data-route title="Light or dark, team look, your regions, leagues and other defaults. Saved with your login">My settings</a>
       <a id="navMethod" href="#method" data-route>Method and evidence</a>
       <button type="button" class="navtool" id="navHelp" title="What every term means, in one line each">Help</button>
       <button type="button" class="navtool" id="navLook" hidden aria-pressed="true" title="Switch between your team's look and the Flexpick look">Team look</button>
@@ -1895,7 +1897,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
       <div><h3>Scouting</h3><p>Every role, eight regions. Stats are compared by champion and matchup, then put on one scale across leagues.</p></div>
       <div><h3>Roster building</h3><p>Win now signings and developmental prospects side by side. Each profile shows split by split form, stat profile and playstyle.</p></div>
       <div id="homeDraft" hidden></div>
-      <div id="soloqFeature"><h3>Solo queue <span>SOON</span></h3><p>Champion pool, form and trends alongside stage performance.</p></div>
+      <div id="soloqFeature"><h3>Solo queue</h3><p>Ladders for pros and prospects, next to stage performance.</p></div>
     </div>
     <div class="statement big"><h3>No number without its sample size.</h3><p>Every list shows the games it covers and the patch range. Players are shown in tiers with rank ranges, because neighbours on a list are rarely a real difference. When data is missing, we say so.</p></div>
     <div hidden><h3 class="h">Checked against simple rules</h3><p class="t" id="eviLead"></p><div class="evi" id="homeEvi"></div><p class="note" id="eviNote"></p></div>
@@ -2039,6 +2041,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
     </div>
   </dialog>
   <section id="viewMethod" class="method" hidden></section>
+  <section id="viewSettings" hidden style="display:none"></section>
   <section id="viewSearch" class="method" hidden style="display:none"><h1>Stats search</h1><p class="lead">Find players by any stat. Percentiles<button type="button" class="gl-q" data-term="percentile" aria-label="What is a percentile?">?</button> are taken inside the role and the comparison you pick, so leagues compare fairly. Every value shows the games behind it<button type="button" class="gl-q" data-term="small_sample" aria-label="What do the sample labels mean?">?</button>.</p><div id="ssMount"></div></section>
   <section id="viewTeams" class="teams" hidden style="display:none"></section>
   <section id="viewLeagues" class="teams" hidden style="display:none"></section>
@@ -2074,7 +2077,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
 <dialog id="dlg" aria-labelledby="cardName"><div class="card" id="card"></div></dialog>
 <div class="tray" id="cmpTray" hidden aria-label="Compare tray" role="region"></div><p class="sr-only" id="cmpSay" role="status" aria-live="polite"></p>
 
-<link rel="stylesheet" href="/shared/filter-controls.css"><script src="/shared/filter-controls.js"></script><script src="/shared/list-kit.js"></script>
+<link rel="stylesheet" href="/shared/filter-controls.css"><script src="/shared/filter-controls.js"></script><script src="/shared/list-kit.js"></script><script src="/shared/fp-splits.js"></script><script src="/shared/stat-groups.js"></script><link rel="stylesheet" href="/shared/stat-lab.css"><script src="/shared/stat-lab.js"></script>
 
 <script src="data.js"></script>
 <script src="profiles.js"></script>
@@ -2206,6 +2209,12 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
   document.addEventListener('fp:teamlook', () => { if(typeof S!=='undefined' && S.page==='lists' && typeof render==='function') render(); });
   const API_ROOT = (location.pathname.match(/^\/app\/(lol|val)\//) || ['/'])[0]; /* 5 Dec 2026: on flexpick.gg/app the API goes through the router under /app/lol/ */
   const labFetch = (u, o) => fetch(u.charAt(0)==='/' ? API_ROOT + u.slice(1) : u, Object.assign({credentials:'same-origin', headers:{'content-type':'application/json'}}, o)).then(r => r.json().then(j => [r.status, j]));
+  /* 9 Dec 2026 (Can, 8 Dec): the lab's "Build from stats" mode lives in /shared/stat-lab.js; this is all it may reach on the page. applyOwn puts the
+     user's own score on the open list as one more "sort by stat" column (never a Flexpick rating, never a tier). */
+  window.FPLabHost = {fetch:labFetch, saved:() => LAB_SAVED, setSaved:v => { LAB_SAVED = v; }, stats:() => STATS, role:() => S.role, roleLabel:() => RL().label, roleText:() => roleText(RL().label), season:() => D.season, patches:() => D.patches,
+    players:() => labRoleUniq(S.role), current:() => { const g = reg(); return (S.view==='dev' ? g.dev : g.win) || []; }, rating:p => (p._lab0 || p).cb, grid:y => gridGet('ps', y), gridKeys:(p, role) => GRIDK(p, role),
+    applyOwn:(name, sc) => { const R_ = STATS && STATS.roles[S.role]; if(!R_) return false; let i = R_.cols.findIndex(c => c[0]==='own:mix'); if(i < 0){ i = R_.cols.length; R_.cols.push(['own:mix', name, 1, 2, 'My formula', 1]); }
+      R_.cols[i][1] = name; Object.values(R_.l).forEach(r => { r[i] = null; }); sc.forEach((v, k) => { (R_.l[k] = R_.l[k] || [])[i] = v; }); S.xs = ['own:mix']; S.xb = 'l'; S.sort = 'xs'; S.dir = -1; statPick(); render(); return true; }};
   if(!M && /^https?:$/.test(location.protocol)){
     labFetch('/api/lab/lol').then(([st, j]) => { if(st!==200) return; LAB_ON = true; LAB = j.custom || {}; LAB_SAVED = j.saved || []; document.getElementById('labBtn').hidden = false; document.getElementById('navLab').hidden = false; labApply(); if(typeof S!=='undefined' && S.page==='lists') render(); }).catch(() => {});
     /* one-time import of the team's Premium shortlist (moved 5 Dec 2026) into its own saved list; Premium keys are <k>|<role>, the page uses <role>|<k> */
@@ -2217,7 +2226,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
         try{ localStorage.setItem(flag, String(Date.now())); }catch(e){} };
       wait(); }).catch(() => {});
     labFetch('/api/ask/lol/usage').then(([st, j]) => { if(st!==200) return; window.__ASK = j; document.getElementById('qaBtn').hidden = false; document.getElementById('navAsk').hidden = false;
-      const back = (location.hash.match(/^#ask=(paid|cancel)$/) || [])[1]; if(back){ try{ history.replaceState(history.state, '', location.pathname + location.search + '#home'); }catch(e){} if(typeof askOpen === 'function'){ askOpen(); document.getElementById(j.unlocked ? 'qaUse' : 'qaPay').textContent = back==='paid' ? 'Thank you. Your credits are added as soon as the payment is confirmed (a few seconds); reopen Ask if they do not show yet.' : 'The purchase was cancelled. Nothing was charged.'; } } }).catch(() => {});
+      const back = (location.hash.match(/^#ask=(paid|cancel)$/) || [])[1] || (window.FlexpickAI && FlexpickAI.cameBack) || ''; if(back){ if(window.FlexpickAI) FlexpickAI.cameBack = ''; try{ history.replaceState(history.state, '', location.pathname + location.search + '#home'); }catch(e){} if(window.FlexpickAI) FlexpickAI.open({api: API_ROOT + 'api/ask/lol', usage: j, returned: back}); else if(typeof askOpen === 'function'){ askOpen(); document.getElementById(j.unlocked ? 'qaUse' : 'qaPay').textContent = back==='paid' ? 'Thank you. Your credits are added as soon as the payment is confirmed (a few seconds); reopen Ask if they do not show yet.' : 'The purchase was cancelled. Nothing was charged.'; } } }).catch(() => {});
   }
   const labRoleUniq = role => { const seen = new Set(), out = []; (D.roles[role].regions || []).forEach(g => (g.win || []).concat(g.dev || []).forEach(p => { const id = p.k || p.p + '|' + p.t; if(!seen.has(id)){ seen.add(id); out.push(p); } })); return out; };
   function labPreview(role, c, view){      // who moves most on the list open now, standard against these settings
@@ -2238,7 +2247,7 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
   function labDraw(){ const box = document.getElementById('labRows'), d = LABD, role = S.role, st = d[d.view], cfg = {win:d.win, dev:d.dev, rules:d.rules};
     const steps = (v, attr) => { v = v || 0; const lo = Math.min(0, v), hi = Math.max(0, v); return `<div class="fplab-steps" role="radiogroup">${hi!==lo ? `<i style="left:${10 + (lo + 2) * 20}%;width:${(hi - lo) * 20}%"></i>` : ''}${LAB_STEPS.map((w, i) => `<button type="button" role="radio" class="${i===2 ? 'mid' : ''}" aria-checked="${i - 2 === v}" ${attr} data-v="${i - 2}" title="${w}" aria-label="${w}"></button>`).join('')}</div>`; };
     const all = labRoleUniq(role), pv = labPreview(role, cfg, d.view), RLB = roleText(RL().label);
-    const saved = LAB_SAVED.filter(x => x.role===role), stratOn = x => x.win && d.view==='win' && JSON.stringify(x.win)===JSON.stringify(st);
+    const saved = LAB_SAVED.filter(x => x.role===role && !(x.cfg && x.cfg.own)), stratOn = x => x.win && d.view==='win' && JSON.stringify(x.win)===JSON.stringify(st);
     const ruleTxt = r => { const w = r.when, c = []; if(w.age_min!=null || w.age_max!=null) c.push('Age ' + (w.age_min!=null && w.age_max!=null ? w.age_min + ' to ' + w.age_max : w.age_max!=null ? 'up to ' + w.age_max : w.age_min + '+'));
       if(w.games_min!=null || w.games_max!=null) c.push('Games ' + (w.games_min!=null && w.games_max!=null ? w.games_min + ' to ' + w.games_max : w.games_max!=null ? 'up to ' + w.games_max : w.games_min + '+'));
       ['nat','league','team'].forEach(k => (w[k] || []).forEach(x => c.push(x))); if(w.style) c.push(w.style); return c; };
@@ -2328,7 +2337,8 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
   function askUse(a){ const pill = document.getElementById('qaPill'), off = a.on===false, left = askLeft(a);
     pill.hidden = off || !left; pill.textContent = left; document.getElementById('qaUse').textContent = off ? '' : 'Used this month: ' + (a.used_pct||0) + '% of your team\'s limit.';
     const f = document.getElementById('qaForm'); f.hidden = off; if(off || !ASKLOG.length) askDraw(); }
-  function askOpen(){ const a = window.__ASK || {}; document.getElementById('qaLocked').hidden = !!a.unlocked; document.getElementById('qaOpen').hidden = !a.unlocked;
+  function askOpen(){ if(window.FlexpickAI){ FlexpickAI.open({api: API_ROOT + 'api/ask/lol', usage: window.__ASK}); return; }      /* 9 Dec 2026: the ask box lives in app/shared/flexpick-ai.js; the code below is the old box, kept only as a fallback */
+    const a = window.__ASK || {}; document.getElementById('qaLocked').hidden = !!a.unlocked; document.getElementById('qaOpen').hidden = !a.unlocked;
     if(a.unlocked) askUse(a);
     else { if(a.paywall) document.getElementById('qaPay').textContent = a.paywall; const P = a.packs || {};
       document.getElementById('qaPacks').innerHTML = Object.entries(P).map(([k, p]) => `<button type="button" data-pack="${esc(k)}"><b>${esc(p.label)}</b><span>${(p.eur/100).toFixed(0)} euros</span></button>`).join('');
@@ -2385,7 +2395,9 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
   const isPast = () => S.year !== LIVE && !!window.FLEXPICK_HISTORY;
   let SSQ = '', SSI = null;      // stats search page: the shared query (base64) and the mounted component
   try{ const h = location.hash.slice(1); if(h==='method') S.page='method'; else if(!M && (h==='search' || h.startsWith('search&q='))){ S.page='search'; SSQ = h.startsWith('search&q=') ? h.slice(9) : ''; } else if(h==='home' || h==='teams' || h==='leagues') S.page=h; else if(!M && GC_ON && (h==='gc' || h.startsWith('gcv='))) S.page='gc'; else if(!M && (h==='saved-players' || h==='my-shortlist')) S.page='shortlist'; else if(has(D.roles,h) || h==='all'){ S.role = h; S.page='lists'; } }catch(e){}
+  try{ if(!M && location.hash==='#settings') S.page = 'settings'; }catch(e){}      // 9 Dec 2026 (Can): My settings page
   const HQ = (() => { try{ const h = location.hash.slice(1); return h.includes('=') ? new URLSearchParams(h) : null; }catch(e){ return null; } })();
+  const HBOOT = (() => { try{ return location.hash.slice(1); }catch(e){ return ''; } })();      // the link the page was opened with, before the page writes its own (My settings: start page)
   // 6 Nov 2026 (Can): the lists can be read per split of the live season. Split rating = half Elo at the end of the split, half split stat score with league
   // level (the same split rating as on the player sheet); rows from profiles.js (season, split, league, games, split rating, rank, players, block key)
   const SPLITS = (() => { const m = new Map(); Object.values(P).forEach(f => (f.s||[]).forEach(x => { if(x[0]!==D.season || !x[7]) return; const b = String(x[7]).split('|')[0]; if(!m.has(b)) m.set(b, new Map()); const c = m.get(b); c.set(x[1], (c.get(x[1])||0) + 1); })); return [...m.keys()].sort().map(b => [b, [...m.get(b).entries()].sort((u,v) => v[1]-u[1]).slice(0,3).map(z => z[0])]); })();
@@ -2401,11 +2413,25 @@ html.pf-phone #viewLists .pf-sheet .pf-foot #resetF{flex:none;width:auto;height:
     return `<option value="${esc(b)}">${yr} ${sName} (${esc(names.join(' / '))})</option>`;
   }).join('');
   const SPSEL = new Set();      // the chosen split blocks; the select itself keeps the first one, for everything that reads or sets a single split
-  const setSplits = v => { SPSEL.clear(); String(v || '').split(',').forEach(b => { if(SPLITS.some(z => z[0]===b)) SPSEL.add(b); }); $('fSplit').value = [...SPSEL].sort()[0] || ''; };
+  // 9 Dec 2026 (Can, 8 Dec: "if I click Prime League I should see the Prime League splits"): the options are each league's own splits, by year, from the profile
+  // split rows (app/shared/fp-splits.js). A key is "LEC@2025_3" (one league's split) or "2026_1" (the generic view, no league chosen). splitSync() rebuilds the options
+  // when the role or the leagues in view change and drops choices the new leagues do not have.
+  const FSP = window.FlexpickSplits, SPCAT = {}; let SPSIG = null, SPOPT = null, SPDROP = '';
+  const spCat = () => { const r = S.watch ? 'all' : S.role; return SPCAT[r] || (SPCAT[r] = FSP.catalog(P, r)); };
+  const spKeys = () => [...SPSEL].map(k => [k, FSP.parse(k)]).filter(z => z[1]).sort((a, b) => a[1].year - b[1].year || a[1].n - b[1].n || a[1].league.localeCompare(b[1].league)).map(z => z[0]);
+  const setSplits = v => { SPSEL.clear(); String(v || '').split(',').slice(0, 40).forEach(b => { if(FSP.parse(b)) SPSEL.add(b); }); };      // checked against the leagues in view by splitSync() at the next render
+  function splitSync(quiet){
+    if(M) return;
+    const cat = spCat(), sc = FSP.scope([...LSEL], Object.keys(LCOUNT).filter(inTier)), sig = (S.watch ? 'all' : S.role) + '|' + sc.join(','), first = SPSIG===null, moved = sig!==SPSIG;
+    if(moved){ SPSIG = sig; SPOPT = FSP.options(cat, sc, D.season);
+      $('fSplit').innerHTML = '<option value="">Whole season</option>' + SPOPT.groups.map(g => `<optgroup label="${esc(g.label)}">${g.items.map(i => `<option value="${esc(i.key)}">${esc(i.label)}</option>`).join('')}</optgroup>`).join(''); }
+    const r = FSP.reconcile([...SPSEL], SPOPT, cat); SPSEL.clear(); r.keys.forEach(k => SPSEL.add(k)); $('fSplit').value = spKeys()[0] || '';
+    if(moved || r.dropped.length) SPDROP = r.dropped.length && !first && !quiet ? 'Split filter updated: ' + r.dropped.join(', ') + (r.dropped.length===1 ? ' is not a split' : ' are not splits') + ' of the leagues now in view, so ' + (r.dropped.length===1 ? 'it was' : 'they were') + ' taken off.' + (SPSEL.size ? '' : ' The list shows the whole season.') : '';
+  }
   if(HQ && HQ.get('sp')) setSplits(HQ.get('sp'));
   const SPMODE = () => (!M && !isPast() && [...SPSEL].sort().join(',')) || '';
-  const spLabel = () => [...SPSEL].sort().map(b => { const z = SPLITS.findIndex(x => x[0]===b), n = z >= 0 ? SPLITS[z][1] : []; return n.length ? cleanOptSplit(n[0]) : `Split ${z+1}`; }).join(' + ');
-  $('fSplit').addEventListener('input', () => { const v = $('fSplit').value; if(!v) SPSEL.clear(); else if(!SPSEL.has(v)){ SPSEL.clear(); SPSEL.add(v); } S.sort = null; render(); });
+  const spLabel = () => spKeys().map(k => FSP.label(k, spCat())).join(' + ');
+  $('fSplit').addEventListener('input', () => { const v = $('fSplit').value; if(!v) SPSEL.clear(); else if(!SPSEL.has(v)){ SPSEL.clear(); SPSEL.add(v); } SPDROP = ''; S.sort = null; render(); });
   let HQLG = HQ && HQ.get('lg') ? HQ.get('lg').split(',') : null; if(HQ && ['major','minor'].includes(HQ.get('t'))) $('fTier').value = HQ.get('t');
   else if(!HQ){ try{ const v = localStorage.getItem('fp_tier'); if(v==='major' || v==='minor') $('fTier').value = v; }catch(e){} }      // 25 Oct 2026: the last League group choice survives a reload without a link (the /lol/ move dropped the old links)
   const saveTier = () => { try{ localStorage.setItem('fp_tier', $('fTier').value); }catch(e){} };
@@ -2565,7 +2591,7 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
   const xsDef = () => xsDefs()[0] || null;
   const xsZ = (x, k) => { const r = k && x.v[k], v = r && r[x.i]; if(v==null) return null; return (x.b==='p' ? v / xsSpread(x.R_, 'p', x.i) : v) * (x.c[2] < 0 ? -1 : 1); };
   const xsCols = () => { const xs = xsDefs(); if(!xs.length) return [];
-    const one = x => ({k: xs.length > 1 ? 'xs' + xs.indexOf(x) : 'xs', l: `${x.c[1]} vs ${x.b==='p' ? 'pros' : 'league'}${x.c[2] < 0 ? ' (lower is better)' : ''}`, n:1, d: x.b==='p' ? (x.c[3]==null ? 2 : x.c[3]) : 2, sign:1, inv: x.c[2] < 0, asc: x.c[2] < 0 ? 1 : 0,
+    const one = x => ({k: xs.length > 1 ? 'xs' + xs.indexOf(x) : 'xs', l: x.c[5] ? x.c[1] : `${x.c[1]} vs ${x.b==='p' ? 'pros' : 'league'}${x.c[2] < 0 ? ' (lower is better)' : ''}`, n:1, d: x.b==='p' ? (x.c[3]==null ? 2 : x.c[3]) : 2, sign:1, inv: x.c[2] < 0, asc: x.c[2] < 0 ? 1 : 0,
       get:p => { const r = p.k && x.v[p.k]; return r && r[x.i]!=null ? r[x.i] : null; },
       tt: x.b==='p' ? p => { const g = p.k && x.R_.n && x.R_.n[p.k] && x.R_.n[p.k][x.i]; return g ? `${g} game${g===1?'':'s'}` : ''; } : null});
     if(xs.length===1) return [one(xs[0])];
@@ -2698,7 +2724,7 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
   const prof = p => (p.k && P[roleOf(p)+'|'+p.k]) || null;
   const SPC = new WeakMap();      // one answer per player and choice of splits
   const spRow = p => { const b = SPMODE(); if(!b) return null; const c = SPC.get(p); if(c && c[0]===b) return c[1]; const f = prof(p); let out = null;
-    if(f && f.s){ const parts = [...SPSEL].map(k => { const r = f.s.filter(x => x[0]===D.season && String(x[7]).split('|')[0]===k && typeof x[4]==='number'); return r.length ? r.reduce((u,v) => v[3]>u[3] ? v : u) : null; }).filter(Boolean);
+    if(f && f.s){ const parts = [...SPSEL].map(k => { const q = FSP.parse(k), r = f.s.filter(x => FSP.match(q, x) && typeof x[4]==='number'); return r.length ? r.reduce((u,v) => v[3]>u[3] ? v : u) : null; }).filter(Boolean);      // 9 Dec 2026: a key names its year (and its league), so splits of several years can be ticked together
       if(parts.length===1) out = parts[0];
       else if(parts.length > 1){ const g = parts.reduce((s,x) => s + x[3], 0), big = parts.reduce((u,v) => v[3]>u[3] ? v : u); out = big.slice(); out[3] = g; out[4] = parts.reduce((s,x) => s + x[4]*x[3], 0) / g; } }
     SPC.set(p, [b, out]); return out; };
@@ -2743,10 +2769,11 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
   }
   let tablePage = Math.max(0, Math.floor(Number(HQ && HQ.get('pg')) || 1)-1), tableSignature = '';
   const compactTable = window.matchMedia('(max-width:700px)');
-  let tablePageSize = compactTable.matches ? 25 : 100;
+  const fpRows = () => (!M && window.FlexpickSettings && +FlexpickSettings.get('rows')) || (compactTable.matches ? 25 : 100);      // 9 Dec 2026: My settings, players per page
+  let tablePageSize = fpRows();
   compactTable.addEventListener('change', () => {
     const first = tablePage * tablePageSize;
-    tablePageSize = compactTable.matches ? 25 : 100;
+    tablePageSize = fpRows();
     $('coverageDetails').open = !compactTable.matches;
     tablePage = Math.floor(first / tablePageSize);
     if(S.page==='lists') render();
@@ -2776,7 +2803,7 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
     render(); $('tblBox').scrollLeft=0; updateTableScroll();
   };
   function render(){
-    syncFilterChoices(); statPick();
+    splitSync(); syncFilterChoices(); statPick();
     labBar(); { const lb = $('labBtn'); lb.disabled = S.role==='all' || !!S.watch; lb.title = lb.disabled ? 'Pick one role to use the formula lab' : 'Your team\'s own formula for this role'; }
     { const g0 = reg(), mg = !!(g0 && g0.merged), noDev = mg || (isPast() && !((g0 && g0.dev) || []).length), db = document.querySelector('#view button[data-v="dev"]');      // 3 Dec 2026: developmental scores compare only inside one region, so several regions together are a win now list
       if(db){ db.disabled = noDev; db.title = mg ? 'Developmental scores compare only inside one region. Pick one region for the Developmental list.' : noDev ? 'Past developmental lists cover the regional leagues, LCK CL and NACL only.' : ''; }
@@ -2797,9 +2824,10 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
     if(g.merged) $('question').innerHTML += ` <span class="split-note"><b>${esc(g.parts.join(', '))} together:</b> one list ranked by Combined, which already has league strength built in, so players from different leagues sit on one scale. #, tier and rank range are for this joined list; the rank range adds the uncertainty of the gap between two leagues. Each player's card keeps the numbers of his own region's list.</span>`;
     $('betaNote').hidden = !R.beta;
     $('fSplitBox').hidden = M || isPast() || !SPLITS.length;
+    { let sd = $('splitDrop'); if(!sd && SPDROP){ sd = document.createElement('p'); sd.id = 'splitDrop'; sd.className = 'warn split-drop'; sd.setAttribute('role', 'status'); $('listQuick').after(sd); } if(sd){ sd.hidden = !SPDROP; sd.textContent = SPDROP; } }
     if(SPMODE()){ const sLabel = spLabel(); $('question').innerHTML += SPSEL.size > 1
-      ? ` <span class="split-note"><b>Split view, ${D.season} ${esc(sLabel)} together:</b> players with a split rating (6+ games) in at least one of these splits. The rating is the mix of their split ratings, weighted by games (each split rating blends Elo at the end of the split and the split stat score, with league strength built in); games are the sum; the league is the one of the split with most games. Whole-season columns stay for reference.</span>`
-      : ` <span class="split-note"><b>Split view, ${D.season} ${esc(sLabel)}:</b> only players with a split rating (6+ games) in that split, in the league they played it in, ranked by split rating (a blend of Elo at the end of the split and the split stat score, with league strength built in). Whole-season columns stay for reference. Pick more splits in the same menu to see them together.</span>`; }
+      ? ` <span class="split-note"><b>Split view, ${esc(sLabel)} together:</b> players on today's lists with a split rating (6+ games) in at least one of these splits. Under 10 games in the chosen splits is a small sample. The rating is the mix of their split ratings, weighted by games (each split rating blends Elo at the end of the split and the split stat score, with league strength built in); games are the sum; the league is the one of the split with most games. Whole-season columns stay for reference.</span>`
+      : ` <span class="split-note"><b>Split view, ${esc(sLabel)}:</b> only players on today's lists with a split rating (6+ games) in that split (under 10 games is a small sample), in the league they played it in, ranked by split rating (a blend of Elo at the end of the split and the split stat score, with league strength built in). Whole-season columns stay for reference. Pick more splits in the same menu to see them together.</span>`; }
     if(R.beta) $('betaNote').innerHTML = `<b>${esc(R.label)} is a beta list.</b> This role's formula is a first version. Use it to build a long list, not to rank finalists.`;
     const {list, out, hiddenUnknown, shownUnknown, lowShown} = rows();
     const spb = SPMODE(); const sc = C.find(c=>c.k===S.sort) || (spb ? C.find(c=>c.k==='spr') : null) || (ALL ? (C.find(c=>c.key) || C[0]) : C[0]); const dir = S.sort ? S.dir : ((ALL || spb) ? (sc.tier ? 1 : -1) : 1); const natural = !ALL && sc.k==='rk' && dir===1;
@@ -2845,7 +2873,8 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
         else t = esc(v==null?'·':v);
         if(c.k==='st' && !allTableMetrics && tagOf(p)) t = `<span>${t}</span><small class="table-player-tag">${esc(tagOf(p))}</small>`;
         if(c.k==='cb' && p.cbl!=null) t = `<span title="In ${esc(p.l)} only: ${num(p.cbl)}">${t}</span>`;      // item 56: league-only rating for multi-league players
-        if(c.games && !p.gr && !p.ls && !(M && p.nm) && n14IsThin(p.g)) t = n14ThinTag(t, !!p.ss);      // 14 Nov 2026 (charts, BENCH-1): thin mark on Games under 20
+        if(c.games && !p.gr && !p.ls && !(M && p.nm) && n14IsThin(p.g)) t = n14ThinTag(t, !!p.ss);
+        if(c.k==='spg' && typeof v==='number' && v < 10) t = `${t} <span class="chip" title="Under 10 games in the chosen split${SPSEL.size > 1 ? 's' : ''}: a small sample (Can, 4 Dec 2026)">small sample</span>`;      // 14 Nov 2026 (charts, BENCH-1): thin mark on Games under 20
         if(c.k==='p'){
           let chips = '';
           if(p.ss) chips += '<span class="chip" title="Under 20 games this season: treat the rating as a first look">small sample</span>';
@@ -3585,6 +3614,7 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
     intlFill(role, p, past ? SY : D.season);
     if(!M) gridFill(role, p, past ? SY : D.season);      // 5 Dec 2026: GRID match data (maps, per-second stats)
     if(!past) weeklyFill(role, p);      // 28 Nov 2026: week by week inside a split      // 18 Nov 2026 (intl): international tournament blocks, filled when the report data has loaded
+    if(window.FPProfile) FPProfile.comp({card: $('card'), p, R, role, pf, win, dv, g, past, Y, SY, tiles, D, num, roleText, lowLabel, devTierOf, intl: INTL_NAMES});      // 9 Dec 2026 (Can): at-a-glance strip, folded sections and "?" explanations (app/shared/profile-kit.js)
   }
   /* GRID match data on the card (Can, 5 Dec 2026: GRID data use cleared with GRID; moved from Premium). Files from tools/grid/grid_main.py.
      Positions before 15:00 (his, and against the average of his role), wards, control wards and deaths, then the per-second stats with the share
@@ -3664,7 +3694,7 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
       const lines = {}, style = [], add = (part, x) => (lines[part] = lines[part] || []).push(x);
       const WL = `${rn}s in his league`, WC = `${rn}s on the same champions`;
       if(rd) rd[3].forEach(([lab, q]) => { if(q != null) add(gpPartOf(lab), {n: lab, q, src: 'lg', d: ''}); });
-      if(e && e.g >= (PS.min_games || 8)) Object.keys(e.s).forEach(st => { const d = PS.stats[st]; if(!d) return; const v = e.s[st], k = GP_KEY[st];
+      if(e && e.g >= (PS.min_games || 8)) Object.keys(e.s).forEach(st => { const d = PS.stats[st]; if(!d || (PS.bf && (PS.bf[role] || []).includes(st))) return; const v = e.s[st], k = GP_KEY[st];      /* 9 Dec 2026: stats added to a role by tools/grid/grid_allroles.py stay out of this block (not tested for the role); pages reach them through FPGroups */
         if(!DIR[st] || k === 'style'){ if(v[0] != null) style.push({n: d.n, q: v[0], d: d.d, val: fmt(v[1], d.u), avg: AV[st] == null ? null : fmt(AV[st], d.u)}); return; }
         const q = gp(st, v); if(q == null) return; add(k || SEC[d.sec] || 'fights', {n: d.n, lo: (DIR[st] || 0) < 0, q, src: 'ch', d: d.d, val: d.u ? fmt(v[1], d.u) : null, avg: !d.u || AV[st] == null ? null : fmt(AV[st], d.u), state: d.state}); });
       if(lines.econ && lines.econ.length < 3){ lines.lane = (lines.lane || []).concat(lines.econ); delete lines.econ; }      // one or two farming stats sit with laning
@@ -3681,10 +3711,11 @@ window.addEventListener('error', e => { if(/ResizeObserver loop/.test(e.message 
         ${chips.length ? `<div class="gridchips">${chips.map(c => `<span class="gchip ${c[0]==='risk' ? 'risk' : 'good'}" title="Percentile ${c[2]} among ${esc(rn)}s">${esc(c[1])}</span>`).join('')}</div>` : ''}
         ${parts.length ? `<div class="gp2-grid">${parts.map(P => `<section class="gp2-card" id="gp-${P.id}"><header>${P.few ? '' : gpRing(P.med, 38)}<h4>${esc(P.l)}</h4><span class="gp-v ${P.few ? 'mixed' : gpVerdict(P.med)[0]}">${P.few ? 'Too few stats' : gpVerdict(P.med)[1]}</span></header><ol class="gp2-list">${P.L.slice(0, 7).map(row).join('')}</ol>${P.L.length > 7 ? `<details><summary>${P.L.length - 7} more</summary><ol class="gp2-list">${P.L.slice(7).map(row).join('')}</ol></details>` : ''}</section>`).join('')}</div>` : (e || rd ? '' : `<p class="note">No per-part stats for him this season.</p>`)}
         ${style.length ? `<section class="gp2-card gp2-style"><header><h4>Playstyle</h4><span class="gp-v">no better end</span></header><ol class="gp2-list">${style.sort((a, b) => Math.abs(b.q - 50) - Math.abs(a.q - 50)).slice(0, 6).map(x => `<li title="${esc((x.d || '') + (x.val ? '\nHis ' + x.val + (x.avg ? ', average ' + x.avg : '') : ''))}"><span class="gp2-n">${esc(x.n)}</span><span class="gp2-scale"><em>less</em><span><i style="left:${x.q}%"></i></span><em>more</em></span><b class="gp2-q">${x.q}</b></li>`).join('')}</ol></section>` : ''}
-        <p class="gp2-legend">${legend}${small ? '<span><b>Small sample</b> (under 20 games)</span>' : ''}<span>Not in the rating</span></p>
+        <p class="gp2-legend"><span>Bar and last number: percentile, 100 = best</span>${legend}${small ? '<span><b>Small sample</b> (under 20 games)</span>' : ''}<span>Not in the rating</span></p>
         ${!e && rd ? '<p class="note">No champion stats this season: his league is not in the detailed match data.</p>' : ''}
         ${hasMap && e ? `<h3 class="sec">On the map</h3><div class="seg gridseg" role="group" aria-label="Map">${[['pos','Positions'],['diff','Against his role'],['wards','Wards'],['control','Control wards'],['deaths','Deaths']].map(([v, l]) => `<button type="button" data-gv="${v}" aria-pressed="${v===GRID_VIEW}">${l}</button>`).join('')}</div><figure class="gridmap"></figure>` : ''}`;
       box.hidden = false;
+      if(window.FPProfile) FPProfile.onGrid({box, role, y, parts, style, small, wl: WL, wc: WC, ctx: 'comp', e, PS, rd, DIR});      // 9 Dec 2026: part rings on the first screen, a "?" on every stat (app/shared/profile-kit.js)
       box.querySelectorAll('[data-gp]').forEach(b => b.onclick = () => { const c = box.querySelector('#gp-' + b.dataset.gp); if(c) c.scrollIntoView({block:'nearest', behavior:'smooth'}); });
       box.querySelectorAll('button[data-gv]').forEach(b => b.onclick = () => { GRID_VIEW = b.dataset.gv; box.querySelectorAll('button[data-gv]').forEach(z => z.setAttribute('aria-pressed', String(z === b))); gridMap(box, role, y, keys); });
       if(hasMap && e) gridMap(box, role, y, keys);
@@ -4247,6 +4278,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   function stateHash(){
     if(S.page==='gc') return gcHash();
     if(S.page==='search') return SSQ ? '#search&q=' + SSQ : '#search';
+    if(S.page==='settings') return '#settings';
     if(S.page==='leagues' && !LS.role && !LS.lg && !LS.se && !LS.sp && (!LS.stage || LS.stage==='main')) return '#leagues';
     if(S.page==='leagues'){ const q = new URLSearchParams(); q.set('lv', 1); if(LS.role) q.set('lr', LS.role); if(LS.lg) q.set('lg', LS.lg); if(LS.se) q.set('ls', LS.se); if(LS.sp) q.set('lsp', LS.sp); if(LS.stage) q.set('lst', LS.stage); return '#' + q.toString(); }
     if(S.page==='teams' && !TS.team) return '#teams';
@@ -4316,7 +4348,14 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   }
   const COLS3 = ['var(--accent-text)', '#4ea3ff', '#ff8a4c', '#c8a3ff', '#f1cb62'];
   let cmpLoading = false; const cmpTried = new Set();
+  // 9 Dec 2026 (Can, 8 Dec: "make a completely new compare screen"): the screen is app/shared/compare-v2.js (window.FPCompare). cmp2Host is its only
+  // link to this page: the compare set, the lookups and the loaders. Without that file the old sheet below still opens.
+  function cmp2Host(){ return {D, P, LIVE, PAST, limit:COMPARE_LIMIT, soloq:SOLOQ_ON && !M, findP, findIndex, pastProf, reportSeasonForYear, loadReportData, ensureHistory, devTierOf, teamBadge, shownTeam, roleText, fmtDate, gridGet, GRIDK, champIconUrl, perSmall:PER_SMALL, intlNames:INTL_NAMES,
+    photo:(k, size) => photo(k, size), list:() => CMP, set:list => { CMP = list.slice(0, COMPARE_LIMIT); CMPDROP = null; saveCmp(); },
+    opened:on => { if(on && $('dlg').open){ NAVLOCK = true; $('dlg').close(); NAVLOCK = false; } CMPOPEN = !!on; if(on) CUR = null; else FXCMPT = Date.now(); writeHash(); },
+    openPlayer:(id, y) => { FXCMPT = Date.now(); if(openById(id, y)) FXCMPRET = FXI; }}; }
   function openCompare(){
+    if(window.FPCompare && !M) return window.FPCompare.openComp(cmp2Host());
     const need = CMP.some(x => x.y!==LIVE); if(need && !window.FLEXPICK_HISTORY) return ensureHistory(openCompare);
     const missingRep = CMP.filter(x => {
       const f = findP(x.id, x.y);
@@ -4903,7 +4942,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
       + `<div class="n14-scols" aria-hidden="true"><span>Player</span><span>${M ? (dev ? 'Tier' : 'Tier · rank range next season') : (dev ? 'Dev score · tier' : 'Combined rating · tier · rank range next season')}</span></div>`      // pass 3 (coach b-1): column titles
       + list.map(p=>`<div class="srow${M?'':' go'}"${M?'':` data-hi="${(dev?g.dev:g.win).indexOf(p._o||p)}" tabindex="0" role="button" title="Open ${esc(p.p||'')}"`}><span class="i">${(M&&p.nm)?'·':String(p.rk).padStart(2,'0')}</span><span class="nm">${esc(p.p||'Name hidden')}<small>${M ? (p.nm ? esc(p.l)+' · named sample' : esc(p.l || p.c || (p.ab ? 'age '+p.ab : '') || p.st || p.tg || '')) : esc(p.l)+' · '+p.g+' games'+(p.a!=null?' · age '+(p.ae==1?p.a+' est.':p.a):' · age unknown')}</small></span><span class="tr">${(M&&p.nm)?'':`<i style="width:${Math.max(4,Math.round(100*(val(p)-mn)/(mx-mn)))}%"></i>`}</span><span class="val">${(M&&p.nm)?'·<small>numbers hidden</small>':`${M?'tier '+p.ti:(dev?num(p.ds,0):num(p.cb))}<small>${dev?(M?'':'tier '+p.ti):((M?'':'tier '+p.ti+' · ')+p.lo+' to '+p.hi)}</small>`}</span></div>`).join('')
       + `<div class="dots" role="group" aria-label="Choose a sample list">${SL.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===homeI}" title="${esc(x.R.label)} ${x.kind==='dev'?'developmental':'win now'}">${M?'':esc(x.R.label)+' · '+(x.kind==='dev'?'Dev':'Win')}</button>`).join('')}</div>`
-      + `<p class="note">${M?'The real top five of this list. Names are hidden; where a name is shown, his numbers are hidden. ':'Live from the current build. '}${M?'':dev?'The right column is the Developmental score and the tier.':'The right column is the Combined rating, the tier, and where he could sit on this list next season.'} ${M?'Open the shortlists to filter every role and region.':'Open the shortlists for every role, region and player profile.'}</p>`;
+      + `<p class="note">${M?'The real top five of this list. Names are hidden; where a name is shown, their numbers are hidden. ':'Live from the current build. '}${M?'':dev?'The right column is the Developmental score and the tier.':'The right column is the Combined rating, the tier, and where he could sit on this list next season.'} ${M?'Open the shortlists to filter every role and region.':'Open the shortlists for every role, region and player profile.'}</p>`;
   }
   function homeAuto(on){ clearInterval(homeT); homeT = null; if(on && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) homeT = setInterval(() => { if(S.page==='home' && !document.hidden){ homeI++; homeDraw(); } }, 6000); }
   const homeOpen = el => { const x = homeSlides()[homeI]; if(!x || M) return; S.year = LIVE; if($('fYear')) $('fYear').value = LIVE; S.role = x.rk; S.view = x.kind; S.region = x.g.name; S.sort = null; fill(); render(); homeAuto(false); openCard(+el.dataset.hi); };
@@ -5072,6 +5111,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     $('viewTeams').hidden = !tm; $('viewTeams').style.display = tm ? '' : 'none'; if(tm) teamsDraw();
     $('viewLeagues').hidden = !lv; $('viewLeagues').style.display = lv ? '' : 'none'; if(lv) leaguesDraw();
     const ssp = pg==='search' && !M; $('viewSearch').hidden = !ssp; $('viewSearch').style.display = ssp ? '' : 'none'; if(ssp) searchShow();      // 7 Dec 2026 (Prompt A 7b): stats search page
+    { const stp = pg==='settings' && !M, V = $('viewSettings'); V.hidden = !stp; V.style.display = stp ? '' : 'none'; if(stp){ $('stamp').style.display = 'none'; fpSettingsDraw(); } const ns = $('navSettings'); if(stp) ns.setAttribute('aria-current', 'page'); else ns.removeAttribute('aria-current'); }      // 9 Dec 2026 (Can): My settings
     const gcp = pg==='gc'; $('viewGC').hidden = !gcp; $('viewGC').style.display = gcp ? '' : 'none'; if(gcp){ $('stamp').style.display = 'none'; gcShowPage(); }      // 5 Dec 2026: Game Changers page (its own stamp)
     if(!M){ const n=new Set(Object.values(WATCH_STORE.lists||{}).flatMap(l => Object.keys((l && l.items) || {}))).size; $('navShortlist').textContent='Saved players'+(n?' ('+n+')':''); }      // QA-14: count every saved player, all lists
     $('viewShortlist').hidden = !sl; if(sl){ shortlistHistoryFailed=false; drawShortlist(); }
@@ -5397,6 +5437,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
       if(select.id==='fRegion'){ const ns = S.watch ? [] : regNames(); button.textContent = ns.length > 1 ? ns.length + ' regions: ' + ns.join(', ') : ((select.selectedOptions[0] || {}).textContent || 'Select'); button.setAttribute('aria-label', menu.dataset.label+': '+button.textContent); return; }      // 3 Dec 2026: several regions
       const selected = multi && SET.size ? [...SET].sort() : [];
       button.textContent = select.id==='fStatSel' && selected.length > 1 ? selected.length+' stats' : selected.length > 1 ? (select.id==='fSplit' ? selected.length+' splits: '+spLabel() : selected.length+' nationalities') : selected.length ? (Array.from(select.options).find(o=>o.value===selected[0]) || {}).textContent || selected[0] : (select.selectedOptions[0] || {}).textContent || 'Select';
+      if(select.id==='fSplit' && selected.length===1) button.textContent = spLabel();
       button.setAttribute('aria-label', menu.dataset.label+': '+button.textContent);
     });
   }
@@ -5416,6 +5457,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
         document.querySelectorAll('.choice-menu .choice-pop').forEach(p=>{p.hidden=true; p.previousElementSibling.setAttribute('aria-expanded','false');});
         const multi=id==='fCountry' || id==='fSplit' || id==='fRegion' || id==='fStatSel', NSEL=id==='fSplit' ? SPSEL : id==='fStatSel' ? XSSEL : id==='fRegion' ? new Set(regNames()) : NSEL0; pop.replaceChildren();      // 3 Dec 2026 (Can): Region ticks several regions; at least one stays ticked and there is no "all" row
         if(id==='fRegion'){ const h = document.createElement('p'); h.className = 'choice-hint'; h.textContent = 'Click a name to switch region. Tick the boxes to rank several regions together on Combined.'; pop.append(h); }
+        if(id==='fSplit' && SPOPT){ const h = document.createElement('p'); h.className = 'choice-hint'; h.textContent = SPOPT.mode==='league' ? 'The real splits of ' + SPOPT.leagues.join(', ') + ', by year. Tick several, also from different years, to see them together.' : 'Split names differ by league, so this is the general view. Pick a league in the League filter to see its own splits. Tick several to see them together.'; pop.append(h); }
         const only = v => { select.value = v; delete select.dataset.multi; select.dispatchEvent(new Event('change',{bubbles:true})); const had = pop.contains(document.activeElement); close(); syncFilterChoices(); if(had) queueMicrotask(()=>button.focus({preventScroll:true})); };
         Array.from(select.options).forEach(option=>{
           const row=document.createElement('label'), input=document.createElement('input');
@@ -5579,7 +5621,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     {label:'Second divisions, all regions', title:'One list of every second division: ERLs (below LEC; the ERL list also holds the minor ERLs, narrow it with the League filter), LCK CL, NACL, CBLOL circuit, VCS and LJL (below LCP). Ranked by Combined, which already includes league level.',
       on:() => { const n = regNames(), s2 = secondDiv(); return s2.length > 1 && n.length === s2.length && s2.every(x => n.includes(x)); }, ok:() => secondDiv().length > 1 && !S.watch,
       set:on => { const sel = $('fRegion'), to = on ? secondDiv() : [PREV_REGION && regs().some(r => r.name===String(PREV_REGION).split(REGSEP)[0]) ? String(PREV_REGION).split(REGSEP)[0] : regs()[0].name]; if(on) PREV_REGION = S.region; sel.value = to[0]; sel.dataset.multi = to.join(REGSEP); sel.dispatchEvent(new Event('change', {bubbles:true})); }},
-    {label:'15+ games only', title:'Hide the players under 15 games (low sample)', on:() => LOWHIDE, ok:() => LOW_READY, set:on => { LOWHIDE = on; try{ localStorage.setItem('fp_low_hide', on ? '1' : '0'); }catch(e){} }},
+    {label:'15+ games only', title:'Hide the players under 15 games (low sample)', on:() => LOWHIDE, ok:() => LOW_READY, set:on => { LOWHIDE = on; if(window.FlexpickSettings) FlexpickSettings.set('low', on ? 'hide' : 'show'); try{ localStorage.setItem('fp_low_hide', on ? '1' : '0'); }catch(e){} }},
     {label:'Trend improving', title:'Player group: trend improving', on:() => $('fShow').value==='rise', ok:() => !!$('fShow').querySelector('option[value="rise"]'), set:on => { $('fShow').value = on ? 'rise' : ''; }},
     {label:FA_LABEL, title:'Player group: no current team on Leaguepedia (checked on that date), not retired.' + LP_STALE, on:() => $('fShow').value==='fa', ok:() => !!$('fShow').querySelector('option[value="fa"]'), set:on => { $('fShow').value = on ? 'fa' : ''; }},
     {label:'Rookies', title:'Player group: rookies (19 or under, or under 4 splits and none in a major ERL or top league)', on:() => $('fShow').value==='rookie', ok:() => !!$('fShow').querySelector('option[value="rookie"]'), set:on => { $('fShow').value = on ? 'rookie' : ''; }},
@@ -5600,7 +5642,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     if(!S.watch && regNames().length > 1) regNames().forEach(n => add('Region: ' + n, () => { const sel = $('fRegion'), rest = regNames().filter(x => x!==n); sel.value = rest[0]; sel.dataset.multi = rest.join(REGSEP); fire('fRegion'); }, 0));      // 3 Dec 2026: one chip per joined region; its × takes that region off
     else if(!S.watch && S.region!=='ERL' && [...$('fRegion').options].some(o => o.value==='ERL')) add('Region: ' + S.region, () => { $('fRegion').value = 'ERL'; fire('fRegion'); }, 0);
     if(S.view==='dev') add('List: Developmental', () => { const b = document.querySelector('#view button[data-v="win"]'); if(b) b.click(); }, 0);
-    if(SPMODE()) add((SPSEL.size > 1 ? 'Splits: ' + spLabel() : 'Split: ' + (($('fSplit').selectedOptions[0] || {}).textContent || SPMODE())), () => { $('fSplit').value = ''; fire('fSplit', 'input'); });
+    if(SPMODE()) spKeys().forEach(k => add('Split: ' + FSP.label(k, spCat()), () => { SPSEL.delete(k); $('fSplit').value = spKeys()[0] || ''; fire('fSplit', 'input'); }));      // 9 Dec 2026: one chip per split; its × takes that split off
     if(!$('fTierBox').hidden && $('fTier').value) add('League group: ' + ($('fTier').value==='major' ? 'major ERLs' : 'minor ERLs'), () => { $('fTier').value = ''; fire('fTier'); });
     [...LSEL].forEach(l => add('League: ' + l, () => { LSEL.delete(l); lgLabel(); render(); }));
     const nats = NSEL.size ? [...NSEL] : ($('fCountry').value ? [$('fCountry').value] : []);
@@ -5665,7 +5707,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   // ---- night of 14 Nov 2026, package shell: new functions go below this line ----
   // Tab title, page heading level and a short announcement per view (IA-2, A11Y-7). Titles use the nav names.
   function scrollMotion(){ return (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth'; }
-  const SHELL_PAGE = {home:'Product', lists:'Shortlists', shortlist:'Saved players', teams:'Teams', leagues:'Leagues', method:'Method and evidence', gc:'Game Changers'};
+  const SHELL_PAGE = {settings:'My settings', home:'Product', lists:'Shortlists', shortlist:'Saved players', teams:'Teams', leagues:'Leagues', method:'Method and evidence', gc:'Game Changers'};
   const SHELL_VIEW = {home:'viewHome', lists:'viewLists', shortlist:'viewShortlist', teams:'viewTeams', leagues:'viewLeagues', method:'viewMethod', gc:'viewGC'};
   let shellSaid = null;
   function shellPageTitle(){
@@ -6090,6 +6132,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
       fxAdopt(old); writeHash(); return true; };
     if(x==='search' || x.startsWith('search&q=')){ const q = x.startsWith('search&q=') ? x.slice(9) : ''; if(S.page==='search' && q===SSQ) return true; return go(() => { S.page = 'search'; S.watch = false; SSQ = q; SSI = null; show(); window.scrollTo(0, 0); }); }
     if(!x.includes('=')){
+      if(x==='settings') return go(() => { S.page = 'settings'; S.watch = false; show(); window.scrollTo(0, 0); });
       if(x==='gc' && GC_ON) return go(() => { S.page = 'gc'; S.watch = false; GCS.open = null; GCS.sel = null; show(); window.scrollTo(0, 0); });
       if(['home','method','teams','leagues','my-shortlist','saved-players'].includes(x)) return go(() => { S.page = (x==='my-shortlist' || x==='saved-players') ? 'shortlist' : x; S.watch = false;
         if(x==='teams'){ TS.team = null; TS.sp = null; } if(x==='leagues') Object.assign(LS, {role:null, lg:null, se:null, sp:'', stage:'main'}); show(); window.scrollTo(0, 0); });
@@ -6397,7 +6440,8 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     sel('gcAgeKnown', [['all','Show all'],['hide','Hide unknown ages'],['only','Show only unknown ages']], GCS.ak);
     sel('gcShow', [['','All players'],['rated','Rated only'],['rise','Trend improving'],['saved','Saved only']], GCS.show);
     const regs = GCSC ? [...new Set(GCSC.X.eds.map(e => e.reg).filter(Boolean))].sort() : [];
-    sel('gcSReg', [['', 'All regions'], ...regs.map(r => [r, r])], GCS.sreg);
+    { const on = gcRegs().filter(r => regs.includes(r));      // 9 Dec 2026 (Can: several regions at once): the menu adds or takes off a region, one chip per region
+      sel('gcSReg', [['', on.length ? (on.length===1 ? on[0] : on.length + ' regions: ' + on.join(', ')) : 'All regions'], ...(on.length ? [['*', 'All regions']] : []), ...regs.map(r => [r, on.includes(r) ? r + ' (chosen, pick to take off)' : (on.length ? 'Add ' + r : r)])], ''); }
     sel('gcSRole', [['', 'Players, all roles'], ...['t','j','m','b','s'].map(c => [c, GC_SRL[c]]), ['c', 'Coaches and staff']], GCS.srole);
     sel('gcSRated', [['', 'Everyone on a roster'], ['1', 'Only players with a rating']], GCS.srated);
     if(document.activeElement!==$('gcQ')) $('gcQ').value = rate ? GCS.q : GCS.sq || '';
@@ -6490,8 +6534,11 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   // each against the same role in the same competition and season (players with 3+ games), a part-of-the-game radar and a full scouting report.
   const GC_PL = {top:'top laners', jng:'junglers', mid:'mid laners', bot:'ADCs', sup:'supports'};
   const GC_DS = [['games','Games',0],['wr','Win %',1],['kda','KDA',1],['dpg','Deaths / game',-1],['kp','Kill share',1],['gd15','Gold lead @15',1],['csd15','CS lead @15',1],['xpd15','XP lead @15',1],['dpm','Damage / min',1],['dshare','Damage share',1],['gpm','Gold / min',1],['cspm','CS / min',1],['vspm','Vision / min',1],['fb','First blood',1]];
+  // 11 Dec 2026 (Can: "there aren't relevant stats"): every further stat the Leaguepedia game files hold for these games (engine/700_gamechangers.py more()),
+  // plain per-game averages, in a second table and in the profile groups. [key, label, dir, roles (optional)]. Display only.
+  const GC_DS2 = [['gd10','Gold lead @10',1],['xd10','XP lead @10',1],['cd10','CS lead @10',1],['gd20','Gold lead @20',1],['xd20','XP lead @20',1],['ka15','Kills + assists by 15',1],['d15','Deaths by 15',-1],['fbv','First blood victim',-1],['ejgsh','Enemy jungle share',1,['jng']],['wpm','Wards / min',1],['wcpm','Wards cleared / min',1],['cw','Control wards / game',1],['dtpm','Damage taken / min',0]];
   const gcDsVal = (x, k) => k==='wr' ? (x.games ? 100 * x.wins / x.games : null) : x[k];
-  const gcDsFmt = (k, v) => v==null ? '·' : k==='wr' ? Math.round(v) + '%' : (k==='kp' || k==='dshare' || k==='fb') ? Math.round(100 * v) + '%' : /^(gd15|csd15|xpd15)$/.test(k) ? (v>0 ? '+' : '') + (Math.abs(v) >= 20 ? v.toFixed(0) : v.toFixed(1)) : k==='games' ? String(v) : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(Math.abs(v) >= 10 ? 1 : 2);
+  const gcDsFmt = (k, v) => v==null ? '·' : k==='wr' ? Math.round(v) + '%' : (k==='kp' || k==='dshare' || k==='fb' || k==='ejgsh' || k==='fbv') ? Math.round(100 * v) + '%' : /^(gd15|csd15|xpd15|gd10|xd10|cd10|gd20|xd20)$/.test(k) ? (v>0 ? '+' : '') + (Math.abs(v) >= 20 ? v.toFixed(0) : v.toFixed(1)) : k==='games' ? String(v) : Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(Math.abs(v) >= 10 ? 1 : 2);
   const GC_DSP = {};
   function gcDsPct(role, x, k, dir){
     if(!dir) return null; const v = gcDsVal(x, k); if(v==null) return null; const key = role + '|' + x.c + '|' + x.y + '|' + k;
@@ -6499,11 +6546,11 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     if(!vals){ vals = []; for(const q of Object.values(GCD.players || {})){ if(q.r!==role) continue; for(const h of q.h || []) if(h.c===x.c && h.y===x.y && h.games >= 3){ const z = gcDsVal(h, k); if(z!=null) vals.push(z); } } GC_DSP[key] = vals; }
     if(vals.length < 5) return null; const below = vals.filter(z => dir > 0 ? z < v : z > v).length, eq = vals.filter(z => z===v).length; return {q: Math.round(100 * (below + eq / 2) / vals.length), n: vals.length};
   }
-  function gcDsTable(role, f, forReport){
-    const H = (f && f.h || []).filter(x => x.games); if(!H.length) return '';
+  function gcDsTable(role, f, forReport, more){
+    const H = (f && f.h || []).filter(x => x.games); if(!H.length) return ''; const COLS = more ? GC_DS2.filter(d => !d[3] || d[3].includes(role)) : GC_DS;
     const cell = (x, [k, lab, dir]) => { const v = gcDsVal(x, k), P = gcDsPct(role, x, k, dir), c = P ? (P.q >= 75 ? 'hi' : P.q >= 55 ? 'up' : P.q > 25 ? 'mid' : 'lo') : 'na';
       return `<td class="n gcds-${c}" title="${esc(lab + ': ' + gcDsFmt(k, v) + (P ? ' · percentile ' + P.q + ' among ' + P.n + ' ' + GC_PL[role] + ' of ' + x.c + ' ' + x.y : '') + (x.games < 10 ? ' · under 10 games: small sample' : ''))}">${gcDsFmt(k, v)}</td>`; };
-    return `<div class="gcds-wrap" tabindex="0" role="region" aria-label="Detailed stats by season"><table class="gcds"><thead><tr><th scope="col">Season</th><th scope="col">Competition</th>${GC_DS.map(([, l]) => `<th scope="col" class="n">${esc(l)}</th>`).join('')}</tr></thead><tbody>${H.map(x => `<tr${x.games < 10 ? ' class="gcds-small"' : ''}><td><b>${x.y}</b></td><td>${esc(x.c)}${x.games < 10 ? ' <small>small sample</small>' : ''}</td>${GC_DS.map(d => cell(x, d)).join('')}</tr>`).join('')}</tbody></table></div>
+    return `<div class="gcds-wrap" tabindex="0" role="region" aria-label="${more ? 'More stats by season' : 'Detailed stats by season'}"><table class="gcds"><thead><tr><th scope="col">Season</th><th scope="col">Competition</th>${COLS.map(([, l]) => `<th scope="col" class="n">${esc(l)}</th>`).join('')}</tr></thead><tbody>${H.map(x => `<tr${x.games < 10 ? ' class="gcds-small"' : ''}><td><b>${x.y}</b></td><td>${esc(x.c)}${x.games < 10 ? ' <small>small sample</small>' : ''}</td>${COLS.map(d => cell(x, d)).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="gp2-legend"><span><i class="gcds-key hi"></i>top quarter</span><span><i class="gcds-key up"></i>above the middle</span><span><i class="gcds-key mid"></i>middle</span><span><i class="gcds-key lo"></i>bottom quarter</span><span>Against the other ${GC_PL[role]} of the same competition and season (3+ games). Plain numbers.${forReport ? '' : ' Hover a cell for the percentile.'}</span></p>`;
   }
   function gcRadar(parts, size){
@@ -6514,7 +6561,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   function gcReportDoc(o){
     const nm = s => String(s).replace(' vs the matchup', '');
     const {p, f, role, pl, parts, up, dn, sim} = o, team = TL_NAME(), today = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
-    const acc = getComputedStyle(document.documentElement).getPropertyValue('--team-accent').trim() || '#3d6b00';
+    const acc0 = getComputedStyle(document.documentElement).getPropertyValue('--team-accent').trim(), TLk = window.FlexpickTeamLook, acc = acc0 && TLk && TLk.readable ? TLk.readable(acc0, ['#ffffff'], 3) : (acc0 || '#3d6b00');      // 11 Dec 2026: lines and bars on the white report page stay visible (3 to 1)
     const css = `:root{--acc:${acc};--line:#ddd}body{font:14px/1.45 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#15171a;background:#fff;margin:0;padding:28px;max-width:1000px}h1{font-size:30px;margin:2px 0}h2{font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:26px 0 8px;border-bottom:2px solid var(--acc);padding-bottom:4px}
       .cover{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:4px solid var(--acc);padding-bottom:14px}.cover small{color:#666}
       .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.tiles div{border:1px solid var(--line);border-radius:10px;padding:10px}.tiles b{display:block;font-size:22px}.tiles span{color:#666;font-size:12px}
@@ -6533,7 +6580,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
       <h2>Summary</h2><div class="two"><div>${gcRadar(parts, 230) || '<p class="note">Too few stats for a radar.</p>'}</div><div><b>Strengths</b>${up.length ? up.map(s => bar({n: nm(s[0]), q: s[2]})).join('') : '<p class="note">No rating stat at 75 or above.</p>'}<b>Weaknesses</b>${dn.length ? dn.map(s => bar({n: nm(s[0]), q: s[2]})).join('') : '<p class="note">No rating stat at 25 or below.</p>'}${sim ? `<p class="note">Closest stat profiles in this field: ${esc(sim)}</p>` : ''}</div></div>
       <p class="note"><b>How sure:</b> ${esc(sure)} Rated inside ${esc(pl.name)} only; not comparable with the main Flexpick lists.</p>
       ${parts.length ? `<h2>By part of the game</h2><div class="two">${parts.map(P => `<div><b>${esc(P.l)}</b> <span class="note">${P.few ? 'too few stats' : 'middle percentile ' + P.med}</span>${P.L.map(x => bar(x)).join('')}</div>`).join('')}</div><p class="note">Percentile among the ${p.of || ''} rated ${esc(GC_RL[role].toLowerCase())} players of this field, 100 = best.</p>` : ''}
-      <h2>Every stat, by season and competition</h2>${gcDsTable(role, f, true) || '<p class="note">No season data.</p>'}
+      <h2>Every stat, by season and competition</h2>${gcDsTable(role, f, true) || '<p class="note">No season data.</p>'}${gcDsTable(role, f, true, true)}
       <h2>Champion pool</h2>${champ ? `<table><thead><tr><th>Champion</th><th class="n">Games</th><th class="n">Record</th><th class="n">Win %</th><th class="n">KDA</th><th class="n">Gold @15</th></tr></thead><tbody>${champ}</tbody></table><p class="note">Gold @15 is against what professionals get on the same champion in the same matchup.</p>` : '<p class="note">No champion data.</p>'}
       ${ev ? `<h2>Events played</h2><table><thead><tr><th>Event and stage</th><th>Team</th><th class="n">Games</th><th class="n">Record</th><th>Last game</th></tr></thead><tbody>${ev}</tbody></table>` : ''}
       <div class="foot">Game Changers sample: ${p.g} games in ${esc(pl.name)}, ${esc(gcWin(GCS.year))} · patches ${esc(GCD.patches[0])} to ${esc(GCD.patches[1])} · Leaguepedia game files. No per-second data, maps or clips exist for this field (GRID does not hold these competitions). Flexpick · flexpick.gg</div></body></html>`;
@@ -6575,16 +6622,30 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     const gcP = GP_PARTS.filter(([id]) => (gcLines[id] || []).length).map(([id, l]) => { const L = gcLines[id].sort((x, y) => y.q - x.q), med = L.map(x => x.q).sort((x, y) => x - y)[Math.floor(L.length / 2)]; return {id, l, L, med, few: L.length < 3}; });
     const gcRow = x => `<li title="${esc(x.n + ': ' + x.v + ', percentile ' + x.q + ' among the ' + p.of + ' rated ' + GC_RL[role].toLowerCase() + ' players of this field' + (x.inR ? '' : ' (not in the rating)'))}"><span class="gp2-src ${x.inR ? 'lg' : 'ch'}"></span><span class="gp2-n">${esc(x.n)}</span><span class="gp2-bar ${gpVerdict(x.q)[0]}"><i style="width:${Math.max(3, x.q)}%"></i></span><b class="gp2-q">${x.q}</b></li>`;
     const gcRad = gcRadar(gcP);
-    const gcVis = gcP.length ? `<div class="psec"><h3 class="sec">How she plays, part by part</h3>${gcRad ? `<div class="gc-radwrap">${gcRad}</div>` : ''}<div class="gp2-over">${gcP.map(P => `<div class="gp2-tile">${P.few ? '<span class="gp2-ring none"><b>·</b></span>' : gpRing(P.med)}<span><b>${esc(P.l)}</b><small>${P.few ? 'too few stats' : gpVerdict(P.med)[1]}</small></span></div>`).join('')}</div>
-      <div class="gp2-grid">${gcP.map(P => `<section class="gp2-card"><header>${P.few ? '' : gpRing(P.med, 38)}<h4>${esc(P.l)}</h4><span class="gp-v ${P.few ? 'mixed' : gpVerdict(P.med)[0]}">${P.few ? 'Too few stats' : gpVerdict(P.med)[1]}</span></header><ol class="gp2-list">${P.L.map(gcRow).join('')}</ol></section>`).join('')}</div>
-      <p class="gp2-legend"><span><i class="gp2-src lg"></i>in the rating</span><span><i class="gp2-src ch"></i>for reading only</span><span>Percentile among the ${p.of} rated ${esc(GC_RL[role].toLowerCase())} players of ${esc(pl.name)} · ${p.g} games${p.g < 20 ? ' · <b>small sample</b>' : ''}</span></p></div>` : '';
+    // 9 Dec 2026 (Can: "present data with smaller samples ... make their profiles presentable"): every stat she has, rated or not, as one flat list for the
+    // shared rings and group cards. Her field percentile where the list has one; otherwise her games-weighted percentile among the same role in the same
+    // competitions and seasons (the season table). No minimum sample: the game count and a small-sample label go with every number.
+    const GC_CANON = {kda:'KDA', dpg:'Deaths per game', kp:'Kill participation', gd15:'Gold lead @15', csd15:'CS lead @15', xpd15:'XP lead @15', dpm:'Damage / min', dshare:'Damage share', gpm:'Gold / min', cspm:'CS / min', vspm:'Vision score / min', fb:'First blood involvement', gd10:'Gold lead @10', xd10:'XP lead @10', cd10:'CS lead @10', gd20:'Gold lead @20', xd20:'XP lead @20', ka15:'Kills + assists by 15', d15:'Deaths by 15', fbv:'First blood victim', ejgsh:'Share of enemy jungle taken', wpm:'Wards placed / min', wcpm:'Wards cleared / min', cw:'Control wards per game'};
+    const gcKeyOf = Object.fromEntries(Object.entries(GC_CANON).map(([k, l]) => [l, k]));
+    const spKeys = new Set((p.sp || []).map(x => x.c + '|' + x.y)), hWin = ((f && f.h) || []).filter(x => x.games && (!spKeys.size || spKeys.has(x.c + '|' + x.y)));
+    const dsAgg = (k, dir) => { let gs = 0, vs = 0, qs = 0, qg = 0; hWin.forEach(x => { const v = gcDsVal(x, k); if(v==null) return; gs += x.games; vs += v * x.games; const P = gcDsPct(role, x, k, dir); if(P){ qs += P.q * x.games; qg += x.games; } }); return gs ? {v: vs / gs, q: qg ? Math.round(qs / qg) : null, g: gs} : null; };
+    const amongDs = `${GC_PL[role]} of the same competitions and seasons (3+ games), weighted by her games`;
+    const gcFlat = [], gcSeenL = new Set(), rawL = new Set(st.filter(s => s[4]!=='adj').map(s => nm(s[0]).replace(/ \(fewer is better\)$/, '')));
+    st.forEach(s => { const adj = s[4]==='adj', base = nm(s[0]).replace(/ \(fewer is better\)$/, ''), label = adj && rawL.has(base) ? base + ' vs the matchup' : base; if(gcSeenL.has(label)) return; gcSeenL.add(label);
+      let q = s[2], among = null; const k = !adj && gcKeyOf[base];
+      if(q==null && k){ const d = GC_DS.concat(GC_DS2).find(z => z[0]===k), a = d && dsAgg(k, d[2]); if(a && a.q!=null){ q = a.q; among = amongDs; } }
+      gcFlat.push({label, q, lo: s[5]===-1 || /deaths/i.test(base), val: gcStat(s[0], s[1], adj), src: s[3] ? 'lg' : 'ch', n: p.g, among}); });
+    GC_DS.concat(GC_DS2.filter(d => !d[3] || d[3].includes(role))).forEach(([k, , dir]) => { const label = GC_CANON[k]; if(!dir || !label || gcSeenL.has(label)) return; const a = dsAgg(k, dir); if(!a) return; gcSeenL.add(label);
+      gcFlat.push({id: k==='dpg' ? 'd' : k, label, q: a.q, lo: dir < 0, val: gcDsFmt(k, a.v), src: 'ch', n: a.g, among: amongDs}); });
+    const gcWhere = p.ls ? amongDs : `the ${p.of} rated ${GC_PL[role]} of ${pl.name}`;
+    const gcVis = gcFlat.length ? `<div class="pv-parts-src" data-pv-role="${esc(role)}" data-pv-ctx="gc" data-pv-where="${esc(gcWhere)}" data-pv-flat="${esc(JSON.stringify(gcFlat))}"></div>` : '';
     const chMax = Math.max(1, ...((f && f.p) || []).map(c => c.g));
     const gcChamps = (f && f.p || []).length ? `<div class="gc-ch">${f.p.slice(0, 12).map(c => { const wr = Math.round(100 * c.w / c.g); return `<div class="gc-chc" title="${esc(c.c)}: ${c.g} games, ${c.w}-${c.g - c.w}${c.kda==null ? '' : ', KDA ' + c.kda.toFixed(1)}${c.gd==null ? '' : ', gold @15 ' + (c.gd>0 ? '+' : '') + c.gd}">${champCell(c.c)}<span class="gc-chb"><i style="width:${Math.round(100 * c.g / chMax)}%"></i></span><span class="gc-chm"><b>${c.g}</b> games · <em class="${wr >= 60 ? 'up' : wr <= 40 ? 'dn' : ''}">${wr}%</em>${c.kda==null ? '' : ' · ' + c.kda.toFixed(1) + ' KDA'}</span></div>`; }).join('')}</div>` : '';
     const hMax = Math.max(1, ...((f && f.h) || []).map(x => x.games));
     const gcCareer = (f && f.h || []).length ? `<ol class="gc-tl">${f.h.map(x => { const wr = x.games ? Math.round(100 * x.wins / x.games) : null; return `<li><b>${x.y}</b><span class="gc-tlc">${esc(x.c)}<small>${x.t ? esc(x.t) : ''}</small></span><span class="gc-tlb"><i style="width:${Math.round(100 * x.games / hMax)}%"></i></span><em class="gc-tlg">${x.games} games</em><span class="gc-wr ${wr==null ? '' : wr >= 60 ? 'up' : wr <= 40 ? 'dn' : ''}">${wr==null ? '·' : wr + '%'}</span><span class="n">${x.kda==null ? '·' : x.kda.toFixed(1) + ' KDA'}</span></li>`; }).join('')}</ol>` : '';
     const missGc = [['Per-second stats and maps', 'GRID has no LoL Game Changers, Equal Esports Cup or Ignis Cup games, so there are no position, ward or fight numbers for this field.'],
       ['Rating through the seasons', p.pr!=null ? `One earlier list only: ${gcSgn(p.pr)} on the ${p.pw || GCS.year-1} list (tier ${p.pt}). A chart needs at least three rated seasons.` : 'She has no earlier rated list in this field.'],
-      ['Clips', 'No VODs are indexed for these competitions.'], ['Matchups and maps', 'The Game Changers game files have no timelines or positions; the matchup number is the gold @15 per champion.'],
+      ['Clips', 'No VODs are indexed for these competitions.'], ['Positions and maps', 'The Game Changers game files have gold, XP and CS at 10, 15 and 20 minutes, wards and early kills, but no positions; the matchup number is the gold @15 per champion.'],
       ['Solo queue', 'Shown on the solo queue preview, which has its own Game Changers view; it is rated apart and never changes this rating.']];
     const missBlock = `<p class="gc-missl">Not for this field yet: ${missGc.map(([a, b]) => `<span title="${esc(b)}">${esc(a)}</span>`).join('')}</p>`;
     $('dlg').classList.remove('wide');
@@ -6602,9 +6663,9 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
       <p class="note gc-apart-note"><b>A section of its own.</b> Rated inside ${esc(pl.name)} only (${esc(pl.comps)}). Not on the Flexpick one scale and not comparable with any rating on the Shortlists.</p>
       ${strip}
       ${!p.ls && p.bl && p.bl.length ? `<div class="psec"><h3 class="sec">${esc(GC_RL[role])} profile against this field</h3><p class="note n14-zero">The parts of the Flexpick ${esc(GC_RL[role].toLowerCase())} rating, each against the field; 0 is the field's average.</p>${p.bl.map(b => `<div class="gc-blk">${bar_(blab(b[0]), b[1])}<span class="n gc-pc" title="Percentile in the field">${pct(b[2])}</span></div>`).join('')}</div>` : ''}
-      ${gcVis}${st.length ? `<details class="psec gc-more"${gcVis ? '' : ' open'}><summary class="sec">All her numbers</summary><p class="note">${esc(p.ls ? 'Plain numbers, corrected for opponent strength, for reading only. No percentile: she is not in the rated field.' : gcModel() ? 'The same stats as the radar on the Shortlists, set against the champion and matchup: each number is the difference from what professionals get on the same champions in the same matchups. Percentile in the field on the right.' : 'Corrected for opponent strength. Percentile among the rated players of this field on the right, 100 is best.')}</p><ul class="slist gc-stats">${statHd}${st.map(srow).join('')}</ul></details>` : ''}
+      ${gcVis}
       ${simGc}
-      ${(f && f.h || []).length ? `<div class="psec"><h3 class="sec">Detailed stats, season by season</h3>${gcDsTable(role, f)}</div>` : ''}
+      ${(f && f.h || []).length ? `<div class="psec"><h3 class="sec">Detailed stats, season by season</h3>${gcDsTable(role, f)}<h4 class="sec">Early game, vision and more</h4>${gcDsTable(role, f, false, true)}</div>` : ''}
       <div class="psec"><h3 class="sec">By competition, in this window</h3><p class="note">Plain numbers, corrected for opponent strength. The last column is the average strength of the teams she met; 0 is the average team of the field.</p><div class="gcds-wrap" tabindex="0" role="region" aria-label="By competition"><table class="gcds"><thead><tr><th scope="col">Season</th><th scope="col">Competition</th><th scope="col" class="n">Games</th><th scope="col" class="n">Win %</th><th scope="col" class="n">KDA</th><th scope="col" class="n">Gold @15</th><th scope="col" class="n">Opponents</th></tr></thead><tbody>${sp}</tbody></table></div></div>
       <div class="psec"><h3 class="sec">Champion pool <small class="gc-cnt">${f ? (f.p || []).length : 0} champions</small></h3>${gcChamps}<details class="gc-more"><summary>Every champion, in numbers</summary><ul class="slist gc-champs"><li class="slist-hd" aria-hidden="true"><span>Champion</span><span class="n">Games</span><span class="n">Record</span><span class="n">KDA</span><span class="n">Gold @15</span></li>${champs || '<li><span>No champion data.</span></li>'}</ul></details></div>
       <div class="psec"><h3 class="sec">Career, season by season</h3>${gcCareer}<details class="gc-more"><summary>Career in numbers</summary><ul class="slist gc-hist"><li class="slist-hd" aria-hidden="true"><span>Season</span><span>Competition</span><span>Team</span><span class="n">Games</span><span class="n">Win %</span><span class="n">KDA</span><span class="n">Gold @15</span></li>${hist || '<li><span>No history.</span></li>'}</ul></details></div>
@@ -6627,6 +6688,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     $('card').querySelectorAll('[data-gcgo]').forEach(b => b.onclick = () => { $('dlg').close(); gcGo(b.dataset.gcgo, b.dataset.s); });
     $('card').querySelectorAll('[data-gcsim]').forEach(b => b.onclick = () => gcOpen(b.dataset.gcsim));
     gcJump();
+    if(window.FPProfile) FPProfile.gc({card: $('card'), p, f, role, roleLabel: GC_RL[role], poolName: pl.name, year: GCS.year, window: gcWin(GCS.year), same, parts: gcP, lowLabel: p.ls ? gcLow(p) : '', lowWhy: p.ls ? gcLowWhy(p) : '', blab});      // 9 Dec 2026 (Can): the same profile kit as the competitive card
     showSheet(true);
     if($('cardName')) $('cardName').focus({preventScroll:true}); $('dlg').scrollTop = 0;
     writeHash(); return true;
@@ -6697,10 +6759,10 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   function gcSceneList(){
     const SC = GCSC, q = gcFold(GCS.sq), CAP = 300, v = GCS.v; let rows, total, cols, h;
     const recTxt = t => t.w + t.l + t.d ? t.w + '-' + t.l + (t.d ? '-' + t.d : '') : '·';
-    if(v==='comp'){ rows = SC.F.filter(f => (!q || gcFold(f.n).includes(q) || f.eds.some(e => gcFold(e.n).includes(q))) && (!GCS.sreg || f.reg.has(GCS.sreg))).sort((a, b) => (b.y1 || 0) - (a.y1 || 0) || b.series - a.series); total = SC.F.length;
+    if(v==='comp'){ rows = SC.F.filter(f => (!q || gcFold(f.n).includes(q) || f.eds.some(e => gcFold(e.n).includes(q))) && (!GCS.sreg || gcRegs().some(r => f.reg.has(r)))).sort((a, b) => (b.y1 || 0) - (a.y1 || 0) || b.series - a.series); total = SC.F.length;
       cols = [['p','Competition'], ['r','Region'], ['y','Years',1], ['st','Stages',1], ['s','Series',1], ['g','Games',1], ['tm','Teams',1]];
       h = rows.map(f => `<tr class="row" tabindex="0" data-gs="${f.i}"><td class="pl" data-col="p" data-l="Competition"><span class="table-player-name">${esc(f.n)}</span>${f.sg ? ` <span class="chip" title="${f.sg} games with full player stats">stats</span>` : ''}</td><td data-col="r" data-l="Region">${esc([...f.reg].join(', ') || '·')}</td><td class="n" data-col="y" data-l="Years">${gcYrs(f)}</td><td class="n" data-col="st" data-l="Stages">${f.eds.length}</td><td class="n" data-col="s" data-l="Series">${f.series || '·'}</td><td class="n" data-col="g" data-l="Games">${f.games || '·'}</td><td class="n" data-col="tm" data-l="Teams">${f.teams.size || '·'}</td></tr>`).join(''); }
-    else if(v==='team'){ rows = SC.T.filter(t => (!q || gcFold(t.n).includes(q)) && (!GCS.sreg || [...t.eds].some(ei => SC.X.eds[ei].reg===GCS.sreg))).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d) || a.n.localeCompare(b.n)); total = SC.T.length;
+    else if(v==='team'){ rows = SC.T.filter(t => (!q || gcFold(t.n).includes(q)) && (!GCS.sreg || [...t.eds].some(ei => gcRegs().includes(SC.X.eds[ei].reg)))).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d) || a.n.localeCompare(b.n)); total = SC.T.length;
       cols = [['p','Team'], ['l','Competitions'], ['y','Years',1], ['s','Series W-L',1], ['g','Games W-L',1]];
       h = rows.slice(0, CAP).map(t => `<tr class="row" tabindex="0" data-gs="${t.i}"><td class="pl" data-col="p" data-l="Team">${gcTeam(t.n)}</td><td data-col="l" data-l="Competitions">${esc([...t.fams].map(i => SC.F[i].n).join(', '))}</td><td class="n" data-col="y" data-l="Years">${gcYrs(t)}</td><td class="n" data-col="s" data-l="Series W-L">${recTxt(t)}</td><td class="n" data-col="g" data-l="Games W-L">${t.gw + t.gl ? t.gw + '-' + t.gl : '·'}</td></tr>`).join(''); }
     else { rows = SC.PL.filter(p => (GCS.srole==='c' ? p.staff : !p.staff && (!GCS.srole || p.role===GCS.srole)) && (!GCS.srated || p.rated) && (!q || gcFold(p.n).includes(q) || gcFold(p.l).includes(q) || p.apps.some(a => gcFold(SC.T[a[1]].n).includes(q)))).sort((a, b) => (b.y1 || 0) - (a.y1 || 0) || b.eds - a.eds || a.n.localeCompare(b.n)); total = SC.PL.filter(p => GCS.srole==='c' ? p.staff : !p.staff).length;
@@ -6712,7 +6774,7 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     $('gcEmpty').hidden = rows.length > 0; $('gcEmpty').textContent = 'Nothing matches the filters.';
     $('gcCount').textContent = `${rows.length} of ${total} ${v==='comp' ? 'competitions' : v==='team' ? 'teams' : GCS.srole==='c' ? 'coaches and staff' : 'players'}${rows.length > CAP && v!=='comp' ? ' · the first ' + CAP + ' are shown, search to narrow' : ''} · results and rosters from Leaguepedia, not ratings`;
     $('gcNote').textContent = v==='comp' ? 'Every women\'s competition Leaguepedia lists, newest first. Series and games are counted from the results on Leaguepedia; open bracket slots and byes are left out.' : v==='team' ? 'A team is one team name on Leaguepedia: a team that changed its name appears under both names. Records count every series in this section with a result.' : 'Everyone named on a roster of these competitions. A name without a Leaguepedia page has no profile, only her rosters. Country and age are from Leaguepedia.';
-    GC_CHIPS = [GCS.sq ? {label:'Search: ' + GCS.sq, filter:1, clear:() => { GCS.sq = ''; }} : null, GCS.sreg && v!=='ppl' ? {label:'Region: ' + GCS.sreg, filter:1, clear:() => { GCS.sreg = ''; }} : null, GCS.srole && v==='ppl' ? {label:GC_SRL[GCS.srole] || GCS.srole, filter:1, clear:() => { GCS.srole = ''; }} : null, GCS.srated && v==='ppl' ? {label:'Only rated', filter:1, clear:() => { GCS.srated = ''; }} : null].filter(Boolean);
+    GC_CHIPS = [GCS.sq ? {label:'Search: ' + GCS.sq, filter:1, clear:() => { GCS.sq = ''; }} : null, ...(v!=='ppl' ? gcRegs().map(r => ({label:'Region: ' + r, filter:1, clear:() => { GCS.sreg = gcRegs().filter(x => x!==r).join(','); }})) : []), GCS.srole && v==='ppl' ? {label:GC_SRL[GCS.srole] || GCS.srole, filter:1, clear:() => { GCS.srole = ''; }} : null, GCS.srated && v==='ppl' ? {label:'Only rated', filter:1, clear:() => { GCS.srated = ''; }} : null].filter(Boolean);
     $('gcChips').innerHTML = FlexpickListKit.chipBar(GC_CHIPS); $('gcChips').hidden = !GC_CHIPS.length;
     gcPfSync(rows.length);
     if(GCS.sel!=null && !$('dlg').open) gcSceneOpen(GCS.sel, true);
@@ -6820,7 +6882,8 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
   $('gcCountry').addEventListener('change', e => gcSet(() => { GCS.nat = e.target.value; }));
   $('gcAgeKnown').addEventListener('change', e => gcSet(() => { GCS.ak = e.target.value; }));
   $('gcShow').addEventListener('change', e => gcSet(() => { GCS.show = e.target.value; }));
-  $('gcSReg').addEventListener('change', e => gcSet(() => { GCS.sreg = e.target.value; }));
+  function gcRegs(){ return String(GCS.sreg || '').split(',').filter(Boolean); }
+  $('gcSReg').addEventListener('change', e => gcSet(() => { const v = e.target.value, on = gcRegs(); if(v==='*') GCS.sreg = ''; else if(v) GCS.sreg = (on.includes(v) ? on.filter(x => x!==v) : on.concat(v)).join(','); }));
   $('gcSRole').addEventListener('change', e => gcSet(() => { GCS.srole = e.target.value; }));
   $('gcSRated').addEventListener('change', e => gcSet(() => { GCS.srated = e.target.value; }));
   $('gcQ').addEventListener('input', e => gcSet(() => { if(GCS.v==='rate') GCS.q = e.target.value.trim(); else GCS.sq = e.target.value.trim(); }));
@@ -6869,6 +6932,34 @@ ${(MT && MT.sec || []).map(([title,list])=>`<section class="blk"><h2>${esc(title
     if(cc){ CMP = cc.split('~').slice(0,COMPARE_LIMIT).map(z => { const [id, yy] = z.split('@'); return {id, y:+yy || LIVE, nm:id.split('|').slice(1).join('|')}; }); saveCmp(); openCompare(); }
     else if(pp){ const [id, yy] = pp.split('@'); if(openById(id, +yy || LIVE, HQ.get('r')==='all', HQ.get('v')==='dev' ? 'dev' : null)===false && y && y!==LIVE){ if(intYearOk(y)) setYear(y); else intBadYear(y); } }
     else if(y && y!==LIVE){ if(intYearOk(y)) setYear(y); else intBadYear(y); } }
+  // ---- My settings (Can, 8 Dec 2026; app/shared/fp-settings.js). The page is drawn by the shared file; here the choices become this page's defaults.
+  // A link that names its own role, region or filters always wins: the defaults only fill what the address leaves open. A user with no settings gets what he got before.
+  const FPSET = !M && window.FlexpickSettings ? window.FlexpickSettings : null;
+  function fpSettingsDraw(){ const FPSET = !M && window.FlexpickSettings; if(!FPSET) return; const names = [], lg = new Map();
+    ROLES.forEach(r => D.roles[r].regions.forEach(g => { if(!names.includes(g.name)) names.push(g.name); g.win.forEach(p => { if(p.l && !lg.has(p.l)) lg.set(p.l, g.name); }); }));
+    FPSET.mount($('viewSettings'), {regions:names, leagues:[...lg.keys()].sort().map(l => [l, l, lg.get(l)]), servers:SOLOQ_ON ? ['EUW','KR','NA','BR'] : [], roles:[['all','All roles']].concat(ROLES.map(r => [r, D.roles[r].label])), years:PAST, liveYear:LIVE, soloq:SOLOQ_ON, gc:GC_ON}); }
+  let FPSET_AUTO = !HQ;      // the lists still stand on their defaults: no link with filters, and no filter step taken by the user
+  function fpSettingsDefaults(boot, quiet){
+    if(!FPSET) return; const v = FPSET.all(), h = HBOOT, names = D.roles[ROLES[0]].regions.map(g => g.name);
+    if(!HQ && !(h==='all' || has(D.roles, h)) && (v.role==='all' || has(D.roles, v.role))) S.role = v.role; else if(!HQ && !(h==='all' || has(D.roles, h))) S.role = 'all';
+    if(!HQ){ const rg = v.regions.filter(n => names.includes(n)); S.region = rg.length ? rg.join(REGSEP) : 'ERL'; S.view = v.view==='dev' && rg.length < 2 ? 'dev' : 'win'; HQLG = v.leagues.length ? v.leagues.slice() : null; if(!v.leagues.length) LSEL.clear(); }
+    if(!(HQ && HQ.get('gcv')) && (v.role==='all' || has(D.roles, v.role))) GCS.role = v.role; else if(!(HQ && HQ.get('gcv'))) GCS.role = 'top';
+    if(boot && !h && v.start){ const to = {lists:'lists', saved:'shortlist', teams:'teams', leagues:'leagues', gc:GC_ON ? 'gc' : '', home:'home'}[v.start];
+      if(v.start==='soloq' && SOLOQ_ON && !/\/soloq\//.test(document.referrer || '')){ location.replace('soloq/'); return; }
+      if(to) S.page = to; }
+    S.sort = null; LOWHIDE = v.low==='hide'; tablePageSize = fpRows(); fill(); if(quiet) render(); else { show(); if(S.page==='lists') render(); }
+    const y = !HQ && v.year ? +v.year : LIVE; if(!HQ && y!==S.year && (y===LIVE || intYearOk(y))) setYear(y);
+  }
+  if(FPSET){
+    $('navSettings').addEventListener('click', go('settings'));
+    if(Object.keys(FPSET.all()).some(k => JSON.stringify(FPSET.all()[k])!==JSON.stringify(FPSET.DEFAULTS[k]))) fpSettingsDefaults(true);
+    const fpTouched = () => { FPSET_AUTO = false; }; ['fbar','tabs','view','listPresets','listChips'].forEach(id => { const e = $(id); if(e){ e.addEventListener('click', fpTouched, true); e.addEventListener('input', fpTouched, true); } });
+    FPSET.on((v, info) => { const k = info.keys || []; if(info.source==='state') return;
+      // the login's saved settings arrived after the page opened on this device's copy: use them, unless the user already changed a filter here
+      if(info.source==='server'){ if(FPSET_AUTO && k.some(x => ['role','view','year','regions','leagues','start'].includes(x))) fpSettingsDefaults(!NAV.length); else if(k.some(x => x==='rows' || x==='low')){ LOWHIDE = v.low==='hide'; tablePageSize = fpRows(); if(S.page==='lists') render(); } return; }
+      if(k.some(x => ['role','view','year','regions','leagues'].includes(x)) && FPSET_AUTO)fpSettingsDefaults(false, true);
+      else if(k.some(x => x==='rows' || x==='low')){ LOWHIDE = v.low==='hide'; tablePageSize = fpRows(); tablePage = 0; if(S.page==='lists') render(); } });
+  } else if($('navSettings')) $('navSettings').hidden = true;
   $('workspaceStartup').hidden = true;
   if(!M) setTimeout(() => loadDataScript('statsort.js', 'FLEXPICK_STATSORT', value => !!value && !!value.roles).then(v => { STATS = v; const ds = xsDefs(), d = ds[0]; if(d){ S.sort = 'xs'; S.dir = ds.length===1 && d.c[2] < 0 ? 1 : -1; if(S.page==='lists' && !$('dlg').open) render(); } statPick(); }).catch(() => {}), 0);
   if(!M) setTimeout(() => loadDataScript('photos.js', 'FLEXPICK_PHOTOS', value => !!value && !!value.players).then(v => { PHOTOS = v.players || {}; if($('dlg').open) return; if(S.page==='lists') render(); else if(S.page==='teams' && typeof teamsDraw==='function' && TEAMS) teamsDraw(); }).catch(() => {}), 0);
