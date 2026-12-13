@@ -1,1 +1,0 @@
-window.FLEXPICK_LOGOS={};
