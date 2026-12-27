@@ -1,34 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valorant method · Flexpick</title><meta name="description" content="How a Flexpick Valorant rating is built: like-for-like comparison, league strength and uncertainty."><meta name="theme-color" content="#0e1218"><link rel="canonical" href="https://flexpick.gg/val/method/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/m1.7d1962855b.css"></head>
-<body><header class="hdr"><div class="wrap hdr-in"><a class="brand" href="/" aria-label="Flexpick home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#C6F135"/><path d="M17 13H49V25H29V51H17Z" fill="#0D0F12"/><rect x="29" y="31" width="18" height="11" fill="#0D0F12"/></svg>flexpick</a><nav class="hdr-nav" aria-label="Main navigation"><a href="/lol/">League of Legends</a><a href="/val/" aria-current="page">Valorant</a><a href="/pricing/">Pricing</a><a href="/val/method/">Method</a></nav><div class="hdr-act"><a class="b b-ghost" href="/login/">Log in</a><a class="b b-lime hide-s" href="/pricing/">Get access</a><details class="hdr-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/lol/">League of Legends</a><a href="/val/" aria-current="page">Valorant</a><a href="/pricing/">Pricing</a><a href="/val/method/">Method</a><a class="b b-lime" href="/pricing/">Get access</a></nav></details></div></div></header><main class="v2"><link rel="stylesheet" href="/val-public.e3d3917434.css"><div class="vp">
-<section class="vp-hero" style="padding-bottom:40px"><div class="vp-wrap" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How Valorant ratings work · Flexpick</title><meta name="description" content="How Flexpick rates Valorant players: who they are compared with, how much the league counts and how sure the rating is."><meta name="theme-color" content="#0e1218"><link rel="canonical" href="https://flexpick.gg/val/method/"><meta property="og:type" content="website"><meta property="og:site_name" content="Flexpick"><meta property="og:title" content="How Valorant ratings work"><meta property="og:description" content="How Flexpick rates Valorant players: who they are compared with, how much the league counts and how sure the rating is."><meta property="og:url" content="https://flexpick.gg/val/method/"><meta property="og:image" content="https://flexpick.gg/icon-512.png"><meta property="og:image:width" content="512"><meta property="og:image:height" content="512"><meta property="og:image:alt" content="Flexpick logo"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@flexpickval"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="/m1.7d1962855b.css"></head>
+<body><header class="hdr"><div class="wrap hdr-in"><a class="brand" href="/" aria-label="Flexpick home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#C6F135"/><path d="M17 13H49V25H29V51H17Z" fill="#0D0F12"/><rect x="29" y="31" width="18" height="11" fill="#0D0F12"/></svg>flexpick</a><nav class="hdr-nav" aria-label="Main navigation"><a href="/lol/">League of Legends</a><a href="/val/" aria-current="page">Valorant</a><a href="/pricing/">Pricing</a><a href="/val/method/">Method</a></nav><div class="hdr-act"><a class="b b-ghost" href="/login/">Log in</a><a class="b b-lime hide-s" href="/pricing/">Get access</a><details class="hdr-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="Menu"><a href="/lol/">League of Legends</a><a href="/val/" aria-current="page">Valorant</a><a href="/pricing/">Pricing</a><a href="/val/method/">Method</a><a class="b b-lime" href="/pricing/">Get access</a></nav></details></div></div></header><main class="v2"><link rel="stylesheet" href="/val-public.e3d3917434.css"><style>.vp .vp-hero .vp-wrap.vm-top{align-items:end}@media(min-width:901px){.vp .vp-hero .vp-wrap.vm-top{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}@media(max-width:900px){.vp .vp-hero .vp-wrap.vm-top{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="vp">
+<section class="vp-hero" style="padding-bottom:40px"><div class="vp-wrap vm-top">
   <h1>How a Valorant rating is built.</h1>
-  <p class="vp-lead" style="margin:0">Three ideas, from match files to a place on the list. The full method, evidence and league levels are in the app.</p>
+  <p class="vp-lead" style="margin:0">Who a player is compared with, how strong the league is, and how sure we are. The longer version, with the evidence and the league levels, is in the app.</p>
 </div></section>
 
 <section class="vp-sec" id="method" style="padding-top:56px"><div class="vp-wrap"><div class="vp-steps">
   <div class="vp-step">
-    <div class="vp-txt"><h2>Like with like.</h2><p>Each role has its own formula. Every map is scored against the ten players on that map and against players on the same agent.</p></div>
-    <div><div class="vp-roles" id="roles"></div><p class="vp-legend-note">The four areas shown first for each role on lists, profiles and compare.</p></div>
+    <div class="vp-txt"><h2>Like with like.</h2><p>A sentinel is not rated like a duelist. Every map is scored against the ten players on it and against players on the same agent.</p></div>
+    <div><div class="vp-roles" id="roles"></div><p class="vp-legend-note">The four areas we show first for each role.</p></div>
   </div>
   <div class="vp-step">
-    <div class="vp-txt"><h2>The league counts.</h2><p>Average in a strong league is worth more. Each league's level comes from head-to-head results when leagues meet and from how players' numbers change when they move.</p></div>
+    <div class="vp-txt"><h2>The league counts.</h2><p>An average player in a strong league rates higher than an average player in a weak one. A league's level comes from its results against other leagues and from how players' numbers change when they switch leagues.</p></div>
     <div><div class="vp-win"><div class="vp-win-bar"><b>League level</b><span>VCT and Challengers leagues, list of 8 Dec 2026</span></div><div class="vp-ladder" id="ladder"></div>
-      <div class="vp-win-foot">Dot: the league's level. Band: its 80% range. Game Changers leagues sit on the same scale.</div></div></div>
+      <div class="vp-win-foot">The dot is the league's level, the band is its 80% range. Game Changers leagues are on the same scale.</div></div></div>
   </div>
   <div class="vp-step">
-    <div class="vp-txt"><h2>A range, not a false exact place.</h2><p>Every rating comes with a tier and a rank range. Players in the same tier cannot be told apart by the data. Fewer than 20 maps carries a small-sample mark.</p></div>
+    <div class="vp-txt"><h2>A range of places.</h2><p>Every rating shows a tier and the places the player could hold. The data cannot separate players in the same tier. Under 20 maps, we mark it as a small sample.</p></div>
     <div><div class="vp-win"><div class="vp-win-bar"><b>Rank ranges</b><span>The six best-rated Challengers duelists, among all 404 listed duelists</span></div><div class="vp-rng" id="ranges"></div>
       <div class="vp-win-foot">Real list of 8 Dec 2026, names hidden.</div></div></div>
   </div>
 </div></div></section>
 
 <section class="vp-sec" id="persecond"><div class="vp-wrap">
-  <div class="vp-ps"><div class="vp-txt"><h2>Per-second data.</h2><p>Riot's per-second match files show how a player moves, uses utility and takes duels, from July 2023 in 37 leagues. It describes style. It is not part of the rating.</p></div>
+  <div class="vp-ps"><div class="vp-txt"><h2>Per-second data.</h2><p>Riot's match files follow a game second by second: how a player moves, uses utility and takes duels. We have them for 37 leagues, from July 2023. They describe how someone plays and do not change the rating.</p></div>
   <figure class="vp-win vp-mapwin" style="margin:0"><img src="/val-map-sample.jpg" alt="Map pictures of one controller on Haven: positions on attack and defence, utility and deaths" width="1200" height="894" loading="lazy"></figure></div>
 </div></section>
 
 <section class="vp-sec"><div class="vp-wrap">
-  <div class="vp-sec-head"><h2>What it leaves out.</h2><p>A shortlist aid. It says where to spend VOD hours first, not who to sign.</p></div>
+  <div class="vp-sec-head"><h2>What it leaves out.</h2><p>The rating says whose VODs to watch first. Who to sign is still your call.</p></div>
   <div class="vp-limits">
     <div><h3>Not covered</h3><p>China tier 2, Premier and tier 3 events.</p></div>
     <div><h3>Not in the numbers</h3><p>Communication, attitude, IGL work, scrim form and contract status.</p></div>
@@ -38,13 +39,13 @@
 
 <section class="vp-sec"><div class="vp-wrap">
   <div class="vp-sec-head"><h2>Questions.</h2></div>
-  <details><summary>Is there a public Valorant player preview?</summary><p>No. Valorant ratings and profiles are only in the private workspace.</p></details>
-  <details><summary>Does a League of Legends plan include Valorant?</summary><p>No. Valorant is its own plan. Teams that want both games take both together at 20% off buying them separately.</p></details>
-  <details><summary>Can I flag a data issue?</summary><p>Write to <a href="mailto:can@flexpick.gg">can@flexpick.gg</a> with the player and the detail that needs checking.</p></details>
+  <details><summary>Can I see ratings without a plan?</summary><p>Only for the 33 young players in the <a href="/val/scouting-report-2026/">Scouting Report 2026</a>. All other ratings and profiles come with a plan.</p></details>
+  <details><summary>Does a League of Legends plan include Valorant?</summary><p>No. Each game has its own plan. A plan for both games costs less than two separate plans, see <a href="/pricing/">Pricing</a>.</p></details>
+  <details><summary>What if a number looks wrong?</summary><p>Email <a href="mailto:can@flexpick.gg">can@flexpick.gg</a> with the player and the number, and we check it.</p></details>
 </div></section>
 
 <section class="vp-end"><div class="vp-wrap">
-  <div><h2>Start scouting today.</h2><p>After checkout your staff log in with their email. No password.</p></div>
+  <div><h2>Three logins for your team.</h2><p>Pay online, then everyone logs in with a one-time code sent by email.</p></div>
   <div class="vp-cta" style="margin:0"><a class="vp-vbtn" href="/pricing/">See pricing</a><a class="vp-vbtn vp-ghost" href="/val/">Back to Valorant</a></div>
 </div></section>
 </div>

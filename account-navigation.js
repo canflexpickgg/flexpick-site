@@ -13,7 +13,7 @@
       link.addEventListener('click', function (event) {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
         link.setAttribute('aria-busy', 'true');
-        link.textContent = 'Opening your workspace…';
+        link.textContent = 'Opening Flexpick…';
       });
       window.addEventListener('pageshow', function () {
         link.removeAttribute('aria-busy');
